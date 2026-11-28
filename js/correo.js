@@ -2,13 +2,22 @@
   const emailBtn = document.getElementById("btn-email");
   if (!emailBtn) return;
 
+  const label = emailBtn.querySelector(".btn-label");
+  const desktopQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function syncLabel() {
+    if (!label) return;
+    label.textContent = desktopQuery.matches ? "Copiar correo" : "Enviar correo";
+  }
+
+  syncLabel();
+  desktopQuery.addEventListener("change", syncLabel);
+
   emailBtn.addEventListener("click", async (e) => {
-    const isDesktop = window.matchMedia("(pointer: fine)").matches;
-    if (!isDesktop) return; // En móvil deja actuar al mailto: normalmente
+    if (!desktopQuery.matches) return; // En móvil o iPad deja actuar al mailto: normalmente
 
     e.preventDefault();
     const email = emailBtn.dataset.email;
-    const label = emailBtn.querySelector(".btn-label");
 
     try {
       await navigator.clipboard.writeText(email);

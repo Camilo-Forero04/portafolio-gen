@@ -1,37 +1,35 @@
 :root {
   color-scheme: dark;
 
-  /* Superficies oscuras con tinte verde terminal */
   --bg: #080d0b;
   --surface: #0f1714;
   --surface-elevated: #14201b;
   --surface-tint: #0c1411;
 
-  /* Texto tintado sobre el tono base (sin grises neutros) */
+
   --text: #e6f3ec;
   --text-secondary: #a8bfb2;
   --text-muted: #84a091;
 
-  /* Acento focal: reservado a CTA primario, "IA", "En Producción" y foco */
+  
   --accent: #00ff66;
   --accent-hover: #2eff82;
   --accent-ink: #06120b;
 
-  /* Bordes: estructurales vs interactivos (>= 3:1 WCAG 1.4.11) */
   --line: #21362b;
   --line-interactive: #557d67;
   --line-interactive-hover: #7ca890;
 
-  /* Tipografía */
+  /* tipogradfia*/
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Sombras con desplazamiento real */
+  /* sombras */
   --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.4);
   --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
 
-  /* Ritmo y radios */
+  /* borde */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -57,13 +55,13 @@ body {
   color: var(--text);
 }
 
-/* Scrollbar integrado con la paleta */
+/* scrollbar estilo */
 * {
   scrollbar-color: var(--line-interactive) var(--bg);
   scrollbar-width: thin;
 }
 
-/* Foco de teclado consistente y de alto contraste */
+/* foco de teclado consistente y de alto contraste */
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -87,7 +85,7 @@ body {
   top: 1rem;
 }
 
-/* Header y navegación minimalista */
+/* header y navegación minimalista */
 .site-header {
   position: sticky;
   top: 0;
@@ -167,7 +165,7 @@ body {
   background-color: var(--surface-elevated);
 }
 
-/* Hero terminal vivo con lluvia Matrix y tensión de tipeo */
+/* hero terminal vivo con lluvia Matrix y tensión de tipeo */
 .hero {
   position: relative;
   min-height: calc(100vh - 64px);
@@ -180,7 +178,7 @@ body {
   isolation: isolate;
 }
 
-/* Degradado solo en el borde inferior para transición limpia hacia #proyectos */
+/* degradado solo en el borde inferior para transición limpia hacia #proyectos */
 .hero::after {
   content: "";
   position: absolute;
@@ -229,7 +227,7 @@ body {
   }
 }
 
-/* Escenario de tipeo sin saltos de layout (reserva altura exacta del texto real) */
+/* reserva altura exacta del texto real*/
 .type-stage {
   display: grid;
 }
@@ -243,7 +241,7 @@ body {
   display: none;
 }
 
-/* Oculta solo visualmente para reservar altura (0 CLS) y mantener lectura en screen readers */
+/* oculta solo visualmente para reservar altura  y mantener lectura en screen readers */
 .hero-typing .type-stage > .type-static {
   opacity: 0;
   pointer-events: none;
@@ -373,7 +371,7 @@ body {
   gap: 0.85rem;
 }
 
-/* Sistema unificado de botones (>= 44px de alto, contraste >= 3:1 en bordes) */
+/* boton unificado */
 .btn-action {
   display: inline-flex;
   align-items: center;
@@ -435,7 +433,7 @@ body {
   flex-shrink: 0;
 }
 
-/* Sección Proyectos */
+/* proyectos */
 .proyectos-section {
   background-color: var(--bg);
   padding-block: clamp(4rem, 9vw, 6.5rem);
@@ -464,7 +462,7 @@ body {
   margin: 0;
 }
 
-/* Tarjetas de proyecto — superficie editorial sin backdrop-filter inerte */
+/* cards */
 .project-card {
   height: 100%;
   display: flex;
@@ -537,7 +535,7 @@ body {
   margin: 0;
 }
 
-/* Status pills con jerarquía semántica diferenciada */
+/* status pills*/
 .status-pill {
   flex-shrink: 0;
   white-space: nowrap;
@@ -586,7 +584,7 @@ body {
   margin: 0 0 1.25rem;
 }
 
-/* Bloque de decisión: contenedor tintado con borde completo (sin barra lateral estirada) */
+/* decisiones */
 .project-decision {
   padding: 1rem 1.15rem;
   margin-bottom: 1.5rem;
@@ -621,7 +619,7 @@ body {
   margin: 0;
 }
 
-/* Pie interno anclado al fondo de la tarjeta */
+/* footer card*/
 .card-footer-meta {
   margin-top: auto;
   display: flex;
