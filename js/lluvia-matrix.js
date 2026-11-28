@@ -8,44 +8,162 @@
   const ctx = canvas.getContext("2d");
 
   const CHARS = "アイウエオカキクケコサシスセソ0123456789<>{}/;=+".split("");
+  const KEYWORDS = [
+    "c4mf0r", "fullStackDev", "backendDev", "userOriented", "inglesC1",
+    "java", "springBoot", "typeScript", "react", "nextJS", "nodeJS",
+    "postgreSQL", "docker", "restAPI", "cleanCode", "problemSolver",
+    "productMindset", "deepWork", "remoteReady", "alwaysBuilding",
+  ];
   const SIZE = 16;
-  const FPS = 8; 
+  const FPS = 8;
 
   let w,
     h,
     drops,
-    timer = null;
+    timer = null,
+    remaining = [...KEYWORDS],
+    pinned = [],
+    usedCols = new Set(),
+    validCols = new Set(),
+    fadeOut = 25,
+    finished = false;
+
+  function pickKeyword(col) {
+    if (remaining.length === 0 || !validCols.has(col) || usedCols.has(col)) {
+      return null;
+    }
+    usedCols.add(col);
+    const idx = (Math.random() * remaining.length) | 0;
+    return remaining.splice(idx, 1)[0];
+  }
+
+  function makeDrop(col, randomY = false) {
+    const word = Math.random() < 0.25 ? pickKeyword(col) : null;
+    const maxStart = word
+      ? Math.max(2, Math.floor(h / SIZE) - word.length - 2)
+      : 0;
+    const drop = {
+      col,
+      y: randomY ? Math.floor(Math.random() * -40) : 0,
+      word,
+      startY: word ? 2 + Math.floor(Math.random() * (maxStart - 1)) : 0,
+      idx: 0,
+    };
+    if (word) pinned.push(drop);
+    return drop;
+  }
 
   function resize() {
+    if (finished) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth || window.innerWidth;
     h = canvas.clientHeight || window.innerHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drops = Array.from(
-      { length: Math.floor(w / SIZE) },
-      () => Math.random() * -40,
-    );
+
+    remaining = [...KEYWORDS];
+    pinned = [];
+    usedCols.clear();
+    validCols.clear();
+
+    const totalCols = Math.floor(w / SIZE);
+    for (let col = 1; col < totalCols - 1; col++) {
+      const x = col * SIZE;
+      if (x < w * 0.20 || x > w * 0.80) validCols.add(col);
+    }
+
+    drops = Array.from({ length: totalCols }, (_, col) => makeDrop(col, true));
+
     ctx.fillStyle = "#0A0F0D";
     ctx.fillRect(0, 0, w, h);
   }
 
   function draw() {
-    ctx.fillStyle = "rgba(10, 15, 13, 0.08)"; // el fade deja la estela
+    ctx.fillStyle = "rgba(10, 15, 13, 0.08)";
     ctx.fillRect(0, 0, w, h);
-    ctx.font = `${SIZE}px monospace`;
 
-    drops.forEach((y, i) => {
-      const ch = CHARS[(Math.random() * CHARS.length) | 0];
-      ctx.fillStyle = Math.random() > 0.96 ? "#E0F2E9" : "#00FF66";
-      ctx.fillText(ch, i * SIZE, y * SIZE);
-      drops[i] = y * SIZE > h && Math.random() > 0.975 ? 0 : y + 1;
+    const noMoreSlots =
+      remaining.length === 0 || usedCols.size >= validCols.size;
+    const allDone = noMoreSlots && pinned.every((p) => p.idx >= p.word.length);
+
+    if (!allDone) {
+      drops.forEach((d, i) => {
+        const isKeyword = d.word && d.y >= d.startY && d.idx < d.word.length;
+        const ch = isKeyword
+          ? d.word[d.idx++]
+          : CHARS[(Math.random() * CHARS.length) | 0];
+
+        if (isKeyword) {
+          ctx.font = `bold ${SIZE}px monospace`;
+          ctx.fillStyle = "#00FF66";
+          ctx.shadowColor = "#00FF66";
+          ctx.shadowBlur = 10;
+        } else {
+          ctx.font = `${SIZE}px monospace`;
+          ctx.fillStyle = "rgba(0, 255, 102, 0.35)";
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillText(ch, i * SIZE, d.y * SIZE);
+
+        if (d.y * SIZE > h && Math.random() > 0.975) {
+          drops[i] = makeDrop(i, false);
+        } else {
+          d.y += 1;
+        }
+      });
+    }
+
+    ctx.font = `bold ${SIZE}px monospace`;
+    ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
+    ctx.shadowBlur = 0;
+    pinned.forEach((p) => {
+      for (let k = 0; k < p.idx; k++) {
+        ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
+      }
+    });
+
+    if (allDone && --fadeOut <= 0) {
+      finished = true;
+      stop();
+    }
+  }
+
+  function finishNow() {
+    if (finished) return;
+    finished = true;
+    stop();
+
+    const freeCols = [...validCols].filter((c) => !usedCols.has(c));
+    while (remaining.length > 0 && freeCols.length > 0) {
+      const col = freeCols.splice((Math.random() * freeCols.length) | 0, 1)[0];
+      const word = pickKeyword(col);
+      const maxStart = Math.max(2, Math.floor(h / SIZE) - word.length - 2);
+      pinned.push({
+        col,
+        word,
+        startY: 2 + Math.floor(Math.random() * (maxStart - 1)),
+        idx: word.length,
+      });
+    }
+
+    ctx.fillStyle = "#0A0F0D";
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = `bold ${SIZE}px monospace`;
+    ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
+    ctx.shadowBlur = 0;
+
+    pinned.forEach((p) => {
+      p.idx = p.word.length;
+      for (let k = 0; k < p.word.length; k++) {
+        ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
+      }
     });
   }
 
   function start() {
-    if (!timer) timer = setInterval(draw, 1000 / FPS);
+    if (!timer && !finished) timer = setInterval(draw, 1000 / FPS);
   }
 
   function stop() {
@@ -57,6 +175,7 @@
   start();
 
   window.addEventListener("resize", resize);
+  window.addEventListener("click", finishNow, { once: true });
   document.addEventListener("visibilitychange", () =>
     document.hidden ? stop() : start(),
   );

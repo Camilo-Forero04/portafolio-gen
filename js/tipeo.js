@@ -1,87 +1,106 @@
 (() => {
-  const q = document.getElementById("q");
-  const a = document.getElementById("a");
+  const hero = document.getElementById("inicio");
+  const qLive = document.getElementById("q-live");
+  const aLive = document.getElementById("a-live");
   const reveal = document.getElementById("reveal");
-  if (!q || !a || !reveal) {
-    console.error("No se encontraron los elementos #q, #a o #reveal en el DOM");
-    return;
-  }
+
+  if (!hero || !qLive || !aLive || !reveal) return;
 
   let skip = false;
   let wake = null;
+  const skipController = new AbortController();
 
-  // wait cancelable: si el usuario salta, se resuelve de inmediato
   const wait = (ms) =>
     new Promise((resolve) => {
       if (skip) return resolve();
-      const t = setTimeout(resolve, ms);
+      const timer = setTimeout(resolve, ms);
       wake = () => {
-        clearTimeout(t);
+        clearTimeout(timer);
         resolve();
       };
     });
 
   function doSkip() {
+    if (skip) return;
     skip = true;
+    skipController.abort();
+    window.dispatchEvent(new CustomEvent("hero:skip"));
     if (wake) wake();
   }
 
-  // Clic, toque o cualquier tecla saltan la animación
-  ["click", "pointerdown", "keydown"].forEach((evt) =>
-    window.addEventListener(evt, doSkip, { once: true }),
-  );
+  function handleKeySkip(event) {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.key === "F5" ||
+      event.key === "Shift"
+    ) {
+      return;
+    }
+    doSkip();
+  }
 
   const cursor = document.createElement("span");
   cursor.className = "cursor";
+  cursor.setAttribute("aria-hidden", "true");
 
-  async function type(el, segments, speed = 40) {
-    el.appendChild(cursor);
+  async function type(target, segments, speed = 20) {
+    target.textContent = "";
+    target.appendChild(cursor);
+
     for (const seg of segments) {
       const span = document.createElement("span");
       if (seg.cls) span.className = seg.cls;
-      el.insertBefore(span, cursor);
+      target.insertBefore(span, cursor);
+
       for (const ch of seg.text) {
         span.textContent += ch;
-        if (!skip) await wait(speed + Math.random() * 25);
+        if (!skip) await wait(speed + Math.random() * 12);
       }
     }
   }
 
   async function run() {
-    q.textContent = "";
-    a.textContent = "";
+    hero.classList.add("hero-typing");
+    reveal.inert = true;
 
-    await wait(400);
+    setTimeout(() => {
+      if (skipController.signal.aborted) return;
+      window.addEventListener("pointerdown", doSkip, {
+        signal: skipController.signal,
+      });
+      window.addEventListener("keydown", handleKeySkip, {
+        signal: skipController.signal,
+      });
+    }, 200);
 
+    await wait(200);
 
     await type(
-      q,
+      qLive,
       [
         { text: "¿Para qué contratarme si la " },
         { text: "IA", cls: "hl" },
         { text: " puede hacer mi trabajo?" },
       ],
-      18,
+      15,
     );
-
 
     cursor.classList.add("thinking");
-    await wait(1400);
+    await wait(750);
     cursor.classList.remove("thinking");
 
-
     await type(
-      a,
+      aLive,
       [{ text: "La IA escribe código. Yo pongo el criterio." }],
-      40,
+      24,
     );
 
+    reveal.inert = false;
     reveal.classList.add("show");
+    skipController.abort();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
-  }
+  run();
 })();
