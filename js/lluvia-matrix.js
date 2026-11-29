@@ -14,6 +14,9 @@
     "postgreSQL", "docker", "restAPI", "cleanCode", "problemSolver",
     "productMindset", "deepWork", "remoteReady", "alwaysBuilding",
   ];
+  const rootStyle = getComputedStyle(document.documentElement);
+  const BG = rootStyle.getPropertyValue("--bg").trim() || "#080d0b";
+  const ACCENT = rootStyle.getPropertyValue("--accent").trim() || "#00ff66";
   const SIZE = 16;
   const FPS = 8;
 
@@ -25,7 +28,8 @@
     pinned = [],
     usedCols = new Set(),
     validCols = new Set(),
-    fadeOut = 25,
+    lastW = 0,
+    resizeTimer = null,
     finished = false;
 
   function pickKeyword(col) {
@@ -57,6 +61,7 @@
     if (finished) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth || window.innerWidth;
+    lastW = w;
     h = canvas.clientHeight || window.innerHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
@@ -75,12 +80,20 @@
 
     drops = Array.from({ length: totalCols }, (_, col) => makeDrop(col, true));
 
-    ctx.fillStyle = "#0A0F0D";
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
   }
 
+  // Al terminar, fija el tamaño en px para que el bitmap no se estire al redimensionar
+  function lock() {
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+  }
+
   function draw() {
-    ctx.fillStyle = "rgba(10, 15, 13, 0.08)";
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
 
     const noMoreSlots =
@@ -96,12 +109,14 @@
 
         if (isKeyword) {
           ctx.font = `bold ${SIZE}px monospace`;
-          ctx.fillStyle = "#00FF66";
-          ctx.shadowColor = "#00FF66";
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = ACCENT;
+          ctx.shadowColor = ACCENT;
           ctx.shadowBlur = 10;
         } else {
           ctx.font = `${SIZE}px monospace`;
-          ctx.fillStyle = "rgba(0, 255, 102, 0.35)";
+          ctx.globalAlpha = 0.35;
+          ctx.fillStyle = ACCENT;
           ctx.shadowBlur = 0;
         }
 
@@ -116,7 +131,8 @@
     }
 
     ctx.font = `bold ${SIZE}px monospace`;
-    ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
+    ctx.globalAlpha = 0.65;
+    ctx.fillStyle = ACCENT;
     ctx.shadowBlur = 0;
     pinned.forEach((p) => {
       for (let k = 0; k < p.idx; k++) {
@@ -124,9 +140,12 @@
       }
     });
 
-    if (allDone && --fadeOut <= 0) {
+    ctx.globalAlpha = 1;
+
+    if (allDone) {
       finished = true;
       stop();
+      lock();
     }
   }
 
@@ -148,10 +167,9 @@
       });
     }
 
-    ctx.fillStyle = "#0A0F0D";
-    ctx.fillRect(0, 0, w, h);
     ctx.font = `bold ${SIZE}px monospace`;
-    ctx.fillStyle = "rgba(0, 255, 102, 0.65)";
+    ctx.globalAlpha = 0.65;
+    ctx.fillStyle = ACCENT;
     ctx.shadowBlur = 0;
 
     pinned.forEach((p) => {
@@ -160,6 +178,8 @@
         ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
       }
     });
+    ctx.globalAlpha = 1;
+    lock();
   }
 
   function start() {
@@ -174,7 +194,13 @@
   resize();
   start();
 
-  window.addEventListener("resize", resize);
+  // Debounce y solo ante cambios de ancho: en móvil el scroll cambia el alto y reiniciaba la lluvia
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (canvas.clientWidth !== lastW) resize();
+    }, 200);
+  });
   window.addEventListener("click", finishNow, { once: true });
   document.addEventListener("visibilitychange", () =>
     document.hidden ? stop() : start(),
