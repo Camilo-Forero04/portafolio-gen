@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Camilo Forero — Backend & Full-Stack Developer",
+    "description": "Camilo Forero's portfolio: backend and full-stack architecture with Java, Spring Boot and Next.js. Real projects and key production decisions.",
+    "ogDescription": "AI writes code. I bring the judgment. Real projects and the technical decisions behind each one.",
+    "ogImageAlt": "Camilo Forero — Backend & Full-Stack Developer. AI writes code. I bring the judgment.",
+    "locale": "en_US"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "questionPrefix": "Why hire me if ",
+    "questionHighlight": "AI",
+    "questionSuffix": " can do my job?",
+    "answer": "AI writes code. I bring the judgment.",
+    "subtitle": "I own the architecture, validate what gets generated, and stand behind what ships to production.",
+    "ctaPrimary": "Put me to the test",
+    "ctaSecondary": "Don't believe me. Verify it",
+    "downloadCv": "Download CV"
+  },
+  "projects": {
+    "heading": "THE PROOF",
+    "subtitle": "Real projects and the technical decisions I made in each one.",
+    "keyDecision": "Key decision",
+    "viewCode": "View code",
+    "viewDeploy": "Live demo",
+    "viewPost": "View post",
+    "gaceta": {
+      "status": "In Production",
+      "description": "Educational platform and e-commerce store for digital products. Backend architecture designed to handle payments and automated content delivery.",
+      "decision": "Decouple payments from operations. I delegated transactional security to the Wompi API and used webhooks with n8n and Resend to automate the CRM, delivering the product in seconds with zero manual intervention."
+    },
+    "blankSpace": {
+      "status": "In development",
+      "description": "E-commerce with an interactive garment editor and admin dashboard. I built the dashboard search engine with combined filters by name, size, and color.",
+      "decision": "Fuzzy search with Fuse.js that tolerates typos and ignores accents, loading data into memory once to avoid querying the DOM on every search."
+    },
+    "parche90": {
+      "status": "Startup",
+      "description": "Online sportswear store. High-performance frontend development focused on maximizing the sales funnel and analytics.",
+      "decision": "Prioritize conversion over convention. I skipped the traditional checkout to reduce friction, building a fast Next.js funnel tracked with Meta Pixel that directs customers to complete their purchase on WhatsApp."
+    }
+  },
+  "contact": {
+    "heading": "Put me to the test",
+    "description": "If you need technical judgment in backend, architecture, or a product that ships cleanly to production, reach out directly with the context or challenge.",
+    "sendEmail": "Send email",
+    "copyEmail": "Copy email",
+    "copiedEmail": "Email copied",
+    "mailSubject": "Technical challenge — Camilo Forero",
+    "waText": "Hi Camilo, I saw your portfolio and I'd like to talk."
+  },
+  "footer": {
+    "backToTop": "Back to top"
+  },
+  "aria": {
+    "navMain": "Main navigation",
+    "langSwitch": "Language selector",
+    "techStack": "Technologies used",
+    "gacetaCode": "View code for La Gaceta del Inglés (opens in a new tab)",
+    "blankDeploy": "Live demo of Blank Space E-commerce (opens in a new tab)",
+    "blankPost": "View LinkedIn post about the Blank Space search (opens in a new tab)",
+    "parcheDeploy": "Live demo of Parche 90 (opens in a new tab)",
+    "whatsapp": "WhatsApp (opens in a new tab)",
+    "github": "GitHub (opens in a new tab)",
+    "linkedin": "LinkedIn (opens in a new tab)"
+  }
+}

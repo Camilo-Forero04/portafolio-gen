@@ -41,6 +41,13 @@
     doSkip();
   }
 
+  // Espera la primera traducción (o un salto/timeout) para no teclear en el idioma equivocado
+  const i18nReady = new Promise((resolve) => {
+    window.addEventListener("i18n:change", resolve, { once: true });
+    window.addEventListener("hero:skip", resolve, { once: true });
+    setTimeout(resolve, 1500);
+  });
+
   const cursor = document.createElement("span");
   cursor.className = "cursor";
   cursor.setAttribute("aria-hidden", "true");
@@ -61,9 +68,65 @@
     }
   }
 
+  let typingStarted = false;
+  let typingDone = false;
+  let needsSync = false;
+
+  function getQuestionSegments() {
+    const prefix =
+      document.querySelector('[data-i18n="hero.questionPrefix"]')?.textContent ??
+      "¿Para qué contratarme si la ";
+    const hl =
+      document.querySelector('[data-i18n="hero.questionHighlight"]')?.textContent ??
+      "IA";
+    const suffix =
+      document.querySelector('[data-i18n="hero.questionSuffix"]')?.textContent ??
+      " puede hacer mi trabajo?";
+    return [
+      { text: prefix },
+      { text: hl, cls: "hl" },
+      { text: suffix },
+    ];
+  }
+
+  function getAnswerSegments() {
+    const answer =
+      document.querySelector('[data-i18n="hero.answer"]')?.textContent ??
+      "La IA escribe código. Yo pongo el criterio.";
+    return [{ text: answer }];
+  }
+
+  function renderInstant(target, segments, appendCursor = false) {
+    target.textContent = "";
+    for (const seg of segments) {
+      const span = document.createElement("span");
+      if (seg.cls) span.className = seg.cls;
+      span.textContent = seg.text;
+      target.appendChild(span);
+    }
+    if (appendCursor) target.appendChild(cursor);
+  }
+
+  function syncLive() {
+    if (!typingStarted) return;
+    if (!typingDone) {
+      needsSync = true;
+      doSkip();
+      return;
+    }
+    renderInstant(qLive, getQuestionSegments(), false);
+    renderInstant(aLive, getAnswerSegments(), true);
+  }
+
+  window.addEventListener("i18n:change", syncLive);
+
   async function run() {
     hero.classList.add("hero-typing");
     reveal.inert = true;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      doSkip();
+    }
 
     setTimeout(() => {
       if (skipController.signal.aborted) return;
@@ -76,30 +139,25 @@
     }, 200);
 
     await wait(200);
+    await i18nReady;
 
-    await type(
-      qLive,
-      [
-        { text: "¿Para qué contratarme si la " },
-        { text: "IA", cls: "hl" },
-        { text: " puede hacer mi trabajo?" },
-      ],
-      15,
-    );
+    typingStarted = true;
+    await type(qLive, getQuestionSegments(), 15);
 
     cursor.classList.add("thinking");
     await wait(750);
     cursor.classList.remove("thinking");
 
-    await type(
-      aLive,
-      [{ text: "La IA escribe código. Yo pongo el criterio." }],
-      24,
-    );
+    await type(aLive, getAnswerSegments(), 24);
 
     reveal.inert = false;
     reveal.classList.add("show");
     skipController.abort();
+    typingDone = true;
+    if (needsSync) {
+      needsSync = false;
+      syncLive();
+    }
   }
 
   run();

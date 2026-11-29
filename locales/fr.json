@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Camilo Forero — Développeur Backend & Full-Stack",
+    "description": "Portfolio de Camilo Forero : architecture backend et full-stack avec Java, Spring Boot et Next.js. Projets réels et décisions clés en production.",
+    "ogDescription": "L'IA écrit le code. J'apporte le discernement. Des projets réels et les décisions techniques derrière chacun.",
+    "ogImageAlt": "Camilo Forero — Développeur Backend & Full-Stack. L'IA écrit le code. J'apporte le discernement.",
+    "locale": "fr_FR"
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "projects": "Projets",
+    "contact": "Contact"
+  },
+  "hero": {
+    "questionPrefix": "Pourquoi m'embaucher si l'",
+    "questionHighlight": "IA",
+    "questionSuffix": " peut faire mon travail ?",
+    "answer": "L'IA écrit le code. J'apporte le discernement.",
+    "subtitle": "Je définis l'architecture, je valide ce qui est généré et j'assume ce qui part en production.",
+    "ctaPrimary": "Mettez-moi à l'épreuve",
+    "ctaSecondary": "Ne me croyez pas. Vérifiez",
+    "downloadCv": "Télécharger le CV"
+  },
+  "projects": {
+    "heading": "LA PREUVE",
+    "subtitle": "Des projets réels et les décisions techniques que j'ai prises pour chacun.",
+    "keyDecision": "Décision clé",
+    "viewCode": "Voir le code",
+    "viewDeploy": "Voir le site",
+    "viewPost": "Voir le post",
+    "gaceta": {
+      "status": "En Production",
+      "description": "Plateforme éducative et e-commerce de produits numériques. Architecture backend conçue pour gérer les paiements et la livraison automatique de contenu.",
+      "decision": "Découpler les paiements des opérations. J'ai délégué la sécurité transactionnelle à l'API Wompi et utilisé des webhooks avec n8n et Resend pour automatiser le CRM, livrant le produit en quelques secondes sans intervention manuelle."
+    },
+    "blankSpace": {
+      "status": "En développement",
+      "description": "E-commerce doté d'un éditeur interactif de vêtements et d'un tableau de bord d'administration. J'ai développé le moteur de recherche du panneau, avec filtres combinés par nom, taille et couleur.",
+      "decision": "Recherche floue avec Fuse.js tolérant les fautes de frappe et ignorant les accents, avec les données chargées une seule fois en mémoire pour éviter d'interroger le DOM à chaque recherche."
+    },
+    "parche90": {
+      "status": "Startup",
+      "description": "Boutique en ligne de vêtements de sport. Développement frontend haute performance orienté vers l'optimisation du tunnel de vente et l'analytique.",
+      "decision": "Privilégier la conversion plutôt que la convention. J'ai évité le tunnel de paiement classique pour réduire la friction ; j'ai conçu un parcours rapide sous Next.js, suivi avec Meta Pixel, qui dirige le client vers WhatsApp pour finaliser l'achat."
+    }
+  },
+  "contact": {
+    "heading": "Mettez-moi à l'épreuve",
+    "description": "Si vous avez besoin de discernement technique en backend, en architecture ou pour livrer un produit propre en production, écrivez-moi directement avec le contexte ou le défi.",
+    "sendEmail": "Envoyer un e-mail",
+    "copyEmail": "Copier l'e-mail",
+    "copiedEmail": "E-mail copié",
+    "mailSubject": "Défi technique — Camilo Forero",
+    "waText": "Bonjour Camilo, j'ai vu votre portfolio et j'aimerais échanger."
+  },
+  "footer": {
+    "backToTop": "Haut de page"
+  },
+  "aria": {
+    "navMain": "Navigation principale",
+    "langSwitch": "Sélecteur de langue",
+    "techStack": "Technologies utilisées",
+    "gacetaCode": "Voir le code de La Gaceta del Inglés (s'ouvre dans un nouvel onglet)",
+    "blankDeploy": "Voir le site de Blank Space E-commerce (s'ouvre dans un nouvel onglet)",
+    "blankPost": "Voir le post LinkedIn sur la recherche de Blank Space (s'ouvre dans un nouvel onglet)",
+    "parcheDeploy": "Voir le site de Parche 90 (s'ouvre dans un nouvel onglet)",
+    "whatsapp": "WhatsApp (s'ouvre dans un nouvel onglet)",
+    "github": "GitHub (s'ouvre dans un nouvel onglet)",
+    "linkedin": "LinkedIn (s'ouvre dans un nouvel onglet)"
+  }
+}

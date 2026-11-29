@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Camilo Forero — Desarrollador Backend & Full-Stack",
+    "description": "Portafolio de Camilo Forero: arquitectura backend y full-stack con Java, Spring Boot y Next.js. Proyectos reales y decisiones clave en producción.",
+    "ogDescription": "La IA escribe código. Yo pongo el criterio. Proyectos reales y las decisiones técnicas detrás de cada uno.",
+    "ogImageAlt": "Camilo Forero — Desarrollador Backend y Full-Stack. La IA escribe código. Yo pongo el criterio.",
+    "locale": "es_CO"
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "projects": "Proyectos",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "questionPrefix": "¿Para qué contratarme si la ",
+    "questionHighlight": "IA",
+    "questionSuffix": " puede hacer mi trabajo?",
+    "answer": "La IA escribe código. Yo pongo el criterio.",
+    "subtitle": "Decido la arquitectura, valido lo que se genera y respondo por lo que llega a producción.",
+    "ctaPrimary": "Ponme a prueba",
+    "ctaSecondary": "No me creas. Compruébalo",
+    "downloadCv": "Descargar CV"
+  },
+  "projects": {
+    "heading": "LA PRUEBA",
+    "subtitle": "Proyectos reales y las decisiones técnicas que tomé en cada uno.",
+    "keyDecision": "Decisión clave",
+    "viewCode": "Ver código",
+    "viewDeploy": "Ver despliegue",
+    "viewPost": "Ver post",
+    "gaceta": {
+      "status": "En Producción",
+      "description": "Plataforma educativa y e-commerce de productos digitales. Arquitectura backend diseñada para manejar pagos y entrega automática de contenido.",
+      "decision": "Desacoplar pagos y operaciones. Delegué la seguridad transaccional a la API de Wompi y usé webhooks con n8n y Resend para automatizar el CRM, entregando el producto en segundos sin intervención manual."
+    },
+    "blankSpace": {
+      "status": "En desarrollo",
+      "description": "E-commerce con editor interactivo de prendas y panel administrativo. Desarrollé el motor de búsqueda del panel, con filtros combinados por nombre, talla y color.",
+      "decision": "Búsqueda difusa con Fuse.js que tolera errores de digitación e ignora tildes, con los datos cargados una vez en memoria para no consultar el DOM en cada búsqueda."
+    },
+    "parche90": {
+      "status": "Startup",
+      "description": "Tienda online de indumentaria deportiva. Desarrollo de frontend de alto rendimiento orientado a maximizar el embudo de ventas y la analítica.",
+      "decision": "Priorizar conversión sobre convención. Evité el checkout tradicional para reducir fricción; construí un embudo rápido en Next.js, trackeado con Meta Pixel, que dirige al cliente a cerrar la compra en WhatsApp."
+    }
+  },
+  "contact": {
+    "heading": "Ponme a prueba",
+    "description": "Si necesitas criterio técnico en backend, arquitectura o un producto que llegue limpio a producción, escríbeme directo con el contexto o el reto.",
+    "sendEmail": "Enviar correo",
+    "copyEmail": "Copiar correo",
+    "copiedEmail": "Correo copiado",
+    "mailSubject": "Reto técnico — Camilo Forero",
+    "waText": "Hola Camilo, vi tu portafolio y quiero hablar contigo."
+  },
+  "footer": {
+    "backToTop": "Volver arriba"
+  },
+  "aria": {
+    "navMain": "Navegación principal",
+    "langSwitch": "Selector de idioma",
+    "techStack": "Tecnologías utilizadas",
+    "gacetaCode": "Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)",
+    "blankDeploy": "Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)",
+    "blankPost": "Ver post en LinkedIn sobre el buscador de Blank Space (se abre en una pestaña nueva)",
+    "parcheDeploy": "Ver despliegue de Parche 90 (se abre en una pestaña nueva)",
+    "whatsapp": "WhatsApp (se abre en una pestaña nueva)",
+    "github": "GitHub (se abre en una pestaña nueva)",
+    "linkedin": "LinkedIn (se abre en una pestaña nueva)"
+  }
+}
