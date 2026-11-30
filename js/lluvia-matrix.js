@@ -11,19 +11,22 @@
   const KEYWORDS = [
     "c4mf0r", "fullStackDev", "backendDev", "userOriented", "inglesC1",
     "java", "springBoot", "typeScript", "react", "nextJS", "nodeJS",
-    "postgreSQL", "docker", "restAPI", "cleanCode", "problemSolver",
+    "postgreSQL", "restAPI", "cleanCode", "problemSolver",
     "productMindset", "deepWork", "remoteReady", "alwaysBuilding",
   ];
   const rootStyle = getComputedStyle(document.documentElement);
   const BG = rootStyle.getPropertyValue("--bg").trim() || "#080d0b";
   const ACCENT = rootStyle.getPropertyValue("--accent").trim() || "#00ff66";
+  const GLOW_CORE = rootStyle.getPropertyValue("--text").trim() || "#e6f3ec";
   const SIZE = 16;
   const FPS = 8;
+  const FRAME_INTERVAL = 1000 / FPS;
 
   let w,
     h,
     drops,
-    timer = null,
+    rafId = null,
+    lastFrame = 0,
     remaining = [...KEYWORDS],
     pinned = [],
     usedCols = new Set(),
@@ -57,12 +60,13 @@
     return drop;
   }
 
-  function resize() {
-    if (finished) return;
+  function setupCanvas() {
+    canvas.style.width = "";
+    canvas.style.height = "";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth || window.innerWidth;
+    w = canvas.parentElement?.clientWidth || canvas.clientWidth || window.innerWidth;
     lastW = w;
-    h = canvas.clientHeight || window.innerHeight;
+    h = canvas.parentElement?.clientHeight || canvas.clientHeight || window.innerHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -83,6 +87,14 @@
     ctx.globalAlpha = 1;
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
+  }
+
+  function resize() {
+    setupCanvas();
+    if (finished) {
+      finished = false;
+      finishNow();
+    }
   }
 
   // Al terminar, fija el tamaño en px para que el bitmap no se estire al redimensionar
@@ -109,18 +121,19 @@
 
         if (isKeyword) {
           ctx.font = `bold ${SIZE}px monospace`;
-          ctx.globalAlpha = 1;
           ctx.fillStyle = ACCENT;
-          ctx.shadowColor = ACCENT;
-          ctx.shadowBlur = 10;
+          ctx.globalAlpha = 0.38;
+          ctx.fillText(ch, i * SIZE - 1, d.y * SIZE);
+          ctx.fillText(ch, i * SIZE + 1, d.y * SIZE);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = GLOW_CORE;
+          ctx.fillText(ch, i * SIZE, d.y * SIZE);
         } else {
           ctx.font = `${SIZE}px monospace`;
           ctx.globalAlpha = 0.35;
           ctx.fillStyle = ACCENT;
-          ctx.shadowBlur = 0;
+          ctx.fillText(ch, i * SIZE, d.y * SIZE);
         }
-
-        ctx.fillText(ch, i * SIZE, d.y * SIZE);
 
         if (d.y * SIZE > h && Math.random() > 0.975) {
           drops[i] = makeDrop(i, false);
@@ -133,7 +146,6 @@
     ctx.font = `bold ${SIZE}px monospace`;
     ctx.globalAlpha = 0.65;
     ctx.fillStyle = ACCENT;
-    ctx.shadowBlur = 0;
     pinned.forEach((p) => {
       for (let k = 0; k < p.idx; k++) {
         ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
@@ -170,7 +182,6 @@
     ctx.font = `bold ${SIZE}px monospace`;
     ctx.globalAlpha = 0.65;
     ctx.fillStyle = ACCENT;
-    ctx.shadowBlur = 0;
 
     pinned.forEach((p) => {
       p.idx = p.word.length;
@@ -182,23 +193,45 @@
     lock();
   }
 
+  function loop(now) {
+    if (finished) {
+      rafId = null;
+      return;
+    }
+    if (!lastFrame || now - lastFrame >= FRAME_INTERVAL) {
+      lastFrame = now;
+      draw();
+    }
+    if (!finished) {
+      rafId = requestAnimationFrame(loop);
+    } else {
+      rafId = null;
+    }
+  }
+
   function start() {
-    if (!timer && !finished) timer = setInterval(draw, 1000 / FPS);
+    if (rafId === null && !finished) {
+      lastFrame = 0;
+      rafId = requestAnimationFrame(loop);
+    }
   }
 
   function stop() {
-    clearInterval(timer);
-    timer = null;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   }
 
-  resize();
+  setupCanvas();
   start();
 
   // Debounce y solo ante cambios de ancho: en móvil el scroll cambia el alto y reiniciaba la lluvia
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (canvas.clientWidth !== lastW) resize();
+      const nextW = canvas.parentElement?.clientWidth || window.innerWidth;
+      if (nextW !== lastW) resize();
     }, 200);
   });
   window.addEventListener("click", finishNow, { once: true });
