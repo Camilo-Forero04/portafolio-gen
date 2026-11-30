@@ -124,10 +124,6 @@
     hero.classList.add("hero-typing");
     reveal.inert = true;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      doSkip();
-    }
-
     setTimeout(() => {
       if (skipController.signal.aborted) return;
       window.addEventListener("pointerdown", doSkip, {
