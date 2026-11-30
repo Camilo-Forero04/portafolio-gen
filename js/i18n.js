@@ -118,5 +118,17 @@
     });
   });
 
-  setLanguage(getSavedLang(), { persist: false });
+  const initialLang = getSavedLang();
+  if (initialLang === DEFAULT_LANG) {
+    document.documentElement.lang = DEFAULT_LANG;
+    updateCvLink(DEFAULT_LANG);
+    updateLangButtons(DEFAULT_LANG);
+    window.dispatchEvent(
+      new CustomEvent("i18n:change", {
+        detail: { lang: DEFAULT_LANG, translations: null },
+      }),
+    );
+  } else {
+    setLanguage(initialLang, { persist: false });
+  }
 })();
