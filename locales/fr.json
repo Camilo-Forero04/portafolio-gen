@@ -17,6 +17,7 @@
     "questionSuffix": " peut faire mon travail ?",
     "answer": "L'IA écrit le code. J'apporte le discernement.",
     "subtitle": "Je définis l'architecture, je valide ce qui est généré et j'assume ce qui part en production.",
+    "languages": "Anglais C1 · Français B1 · Espagnol natif",
     "ctaPrimary": "Mettez-moi à l'épreuve",
     "ctaSecondary": "Ne me croyez pas. Vérifiez",
     "downloadCv": "Télécharger le CV"
@@ -31,7 +32,7 @@
     "gaceta": {
       "status": "En Production",
       "description": "Plateforme éducative et e-commerce de produits numériques. Architecture backend conçue pour gérer les paiements et la livraison automatique de contenu.",
-      "decision": "Découpler les paiements des opérations. J'ai délégué la sécurité transactionnelle à l'API Wompi et utilisé des webhooks avec n8n et Resend pour automatiser le CRM, livrant le produit en quelques secondes sans intervention manuelle."
+      "decision": "Webhook Wompi avec vérification de signature, validation du montant et idempotence ; une fois le paiement approuvé, il enregistre la commande, envoie la confirmation via Resend et rapporte l'achat à Meta CAPI."
     },
     "blankSpace": {
       "status": "En développement",

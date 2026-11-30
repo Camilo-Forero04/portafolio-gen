@@ -23,7 +23,11 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" data-i18n-attr="content:meta.locale" content="es_CO" />
+    <meta
+      property="og:locale"
+      data-i18n-attr="content:meta.locale"
+      content="es_CO"
+    />
     <meta property="og:site_name" content="Camilo Forero" />
     <meta
       property="og:url"
@@ -77,11 +81,17 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Orbitron:wght@700&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Orbitron:wght@700&display=swap"
+      />
     </noscript>
     <link rel="stylesheet" href="./css/styles.css" />
     <link
@@ -105,7 +115,11 @@
     <!-- Navegación minimalista -->
     <header class="site-header">
       <div class="container">
-        <nav class="site-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:aria.navMain">
+        <nav
+          class="site-nav"
+          aria-label="Navegación principal"
+          data-i18n-attr="aria-label:aria.navMain"
+        >
           <a href="#inicio" class="brand-mark">camilo_forero.dev</a>
           <ul class="nav-links">
             <li>
@@ -184,10 +198,9 @@
 
             <p class="hero-answer type-stage" id="a">
               <span class="type-static">
-                <span data-i18n="hero.answer">La IA escribe código. Yo pongo el criterio.</span><span
-                  class="cursor"
-                  aria-hidden="true"
-                ></span>
+                <span data-i18n="hero.answer"
+                  >La IA escribe código. Yo pongo el criterio.</span
+                ><span class="cursor" aria-hidden="true"></span>
               </span>
               <span class="type-live" id="a-live" aria-hidden="true"></span>
             </p>
@@ -202,6 +215,10 @@
                 <strong>Camilo Forero</strong>
                 <span class="meta-sep" aria-hidden="true">·</span>
                 <span class="mono-stack">Java · Spring Boot · Next.js</span>
+              </p>
+
+              <p class="hero-langs mono-stack" data-i18n="hero.languages">
+                Inglés C1 · Francés B1 · Español Nativo
               </p>
 
               <div class="hero-actions">
@@ -309,7 +326,8 @@
                     <div class="card-footer-meta">
                       <div
                         class="tech-stack"
-                        aria-label="Tecnologías utilizadas" data-i18n-attr="aria-label:aria.techStack"
+                        aria-label="Tecnologías utilizadas"
+                        data-i18n-attr="aria-label:aria.techStack"
                       >
                         <span class="tech-tag">Next.js</span>
                         <span class="tech-tag">PostgreSQL</span>
@@ -323,7 +341,8 @@
                           target="_blank"
                           rel="noopener noreferrer"
                           class="btn-action btn-action-primary btn-action-sm"
-                          aria-label="Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.gacetaCode"
+                          aria-label="Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)"
+                          data-i18n-attr="aria-label:aria.gacetaCode"
                         >
                           <span data-i18n="projects.viewCode">Ver código</span>
                           <svg
@@ -356,10 +375,10 @@
                       class="decision-text"
                       data-i18n="projects.gaceta.decision"
                     >
-                      Desacoplar pagos y operaciones. Delegué la seguridad
-                      transaccional a la API de Wompi y usé webhooks con n8n y
-                      Resend para automatizar el CRM, entregando el producto en
-                      segundos sin intervención manual.
+                      Webhook de Wompi con verificación de firma, validación del
+                      monto e idempotencia; al aprobarse el pago guarda la
+                      orden, envía la confirmación con Resend y reporta la
+                      compra a Meta CAPI.
                     </p>
                   </div>
                 </div>
@@ -388,9 +407,7 @@
                 </p>
 
                 <div class="project-decision">
-                  <span
-                    class="decision-label"
-                    data-i18n="projects.keyDecision"
+                  <span class="decision-label" data-i18n="projects.keyDecision"
                     >Decisión clave</span
                   >
                   <p
@@ -404,7 +421,11 @@
                 </div>
 
                 <div class="card-footer-meta">
-                  <div class="tech-stack" aria-label="Tecnologías utilizadas" data-i18n-attr="aria-label:aria.techStack">
+                  <div
+                    class="tech-stack"
+                    aria-label="Tecnologías utilizadas"
+                    data-i18n-attr="aria-label:aria.techStack"
+                  >
                     <span class="tech-tag">JavaScript ES6+</span>
                     <span class="tech-tag">Fuse.js</span>
                     <span class="tech-tag">Java 21</span>
@@ -417,7 +438,8 @@
                       target="_blank"
                       rel="noopener noreferrer"
                       class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.blankDeploy"
+                      aria-label="Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)"
+                      data-i18n-attr="aria-label:aria.blankDeploy"
                     >
                       <span data-i18n="projects.viewDeploy"
                         >Ver despliegue</span
@@ -443,7 +465,8 @@
                       target="_blank"
                       rel="noopener noreferrer"
                       class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver post en LinkedIn sobre el buscador de Blank Space (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.blankPost"
+                      aria-label="Ver post en LinkedIn sobre el buscador de Blank Space (se abre en una pestaña nueva)"
+                      data-i18n-attr="aria-label:aria.blankPost"
                     >
                       <span data-i18n="projects.viewPost">Ver post</span>
                       <svg
@@ -489,9 +512,7 @@
                 </p>
 
                 <div class="project-decision">
-                  <span
-                    class="decision-label"
-                    data-i18n="projects.keyDecision"
+                  <span class="decision-label" data-i18n="projects.keyDecision"
                     >Decisión clave</span
                   >
                   <p
@@ -506,7 +527,11 @@
                 </div>
 
                 <div class="card-footer-meta">
-                  <div class="tech-stack" aria-label="Tecnologías utilizadas" data-i18n-attr="aria-label:aria.techStack">
+                  <div
+                    class="tech-stack"
+                    aria-label="Tecnologías utilizadas"
+                    data-i18n-attr="aria-label:aria.techStack"
+                  >
                     <span class="tech-tag">Next.js</span>
                     <span class="tech-tag">Meta Pixel</span>
                     <span class="tech-tag">Frontend</span>
@@ -518,7 +543,8 @@
                       target="_blank"
                       rel="noopener noreferrer"
                       class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver despliegue de Parche 90 (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.parcheDeploy"
+                      aria-label="Ver despliegue de Parche 90 (se abre en una pestaña nueva)"
+                      data-i18n-attr="aria-label:aria.parcheDeploy"
                     >
                       <span data-i18n="projects.viewDeploy"
                         >Ver despliegue</span
@@ -611,7 +637,8 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="WhatsApp (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.whatsapp"
+                aria-label="WhatsApp (se abre en una pestaña nueva)"
+                data-i18n-attr="aria-label:aria.whatsapp"
                 title="WhatsApp"
               >
                 <svg
@@ -638,7 +665,8 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="GitHub (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.github"
+                aria-label="GitHub (se abre en una pestaña nueva)"
+                data-i18n-attr="aria-label:aria.github"
                 title="GitHub"
               >
                 <svg
@@ -665,7 +693,8 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="LinkedIn (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.linkedin"
+                aria-label="LinkedIn (se abre en una pestaña nueva)"
+                data-i18n-attr="aria-label:aria.linkedin"
                 title="LinkedIn"
               >
                 <svg

@@ -39,7 +39,7 @@
   --line-pill: #315040;
 
   /* tipogradfia*/
-  --font-display: "Space Grotesk", sans-serif;
+  --font-display: "Orbitron", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -439,7 +439,6 @@ body {
   font-size: clamp(1.65rem, 5vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
-  text-wrap: balance;
   color: var(--text);
   margin: 0 0 1.25rem;
 }
@@ -539,6 +538,10 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
+}
+
+.hero-languages {
+  flex-basis: 100%;
 }
 
 .hero-actions {
