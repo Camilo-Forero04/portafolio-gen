@@ -72,16 +72,23 @@
   let typingDone = false;
   let needsSync = false;
 
+  function normalizeText(value) {
+    return value.replace(/\s+/g, " ");
+  }
+
   function getQuestionSegments() {
-    const prefix =
+    const prefix = normalizeText(
       document.querySelector('[data-i18n="hero.questionPrefix"]')?.textContent ??
-      "¿Para qué contratarme si la ";
-    const hl =
+        "¿Para qué contratarme si la ",
+    ).trimStart();
+    const hl = normalizeText(
       document.querySelector('[data-i18n="hero.questionHighlight"]')?.textContent ??
-      "IA";
-    const suffix =
+        "IA",
+    ).trim();
+    const suffix = normalizeText(
       document.querySelector('[data-i18n="hero.questionSuffix"]')?.textContent ??
-      " puede hacer mi trabajo?";
+        " puede hacer mi trabajo?",
+    ).trimEnd();
     return [
       { text: prefix },
       { text: hl, cls: "hl" },
@@ -90,9 +97,10 @@
   }
 
   function getAnswerSegments() {
-    const answer =
+    const answer = normalizeText(
       document.querySelector('[data-i18n="hero.answer"]')?.textContent ??
-      "La IA escribe código. Yo pongo el criterio.";
+        "La IA escribe código. Yo pongo el criterio.",
+    ).trim();
     return [{ text: answer }];
   }
 
