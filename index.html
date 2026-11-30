@@ -2,7 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title data-i18n="meta.title">
       Camilo Forero — Desarrollador Backend &amp; Full-Stack
     </title>
@@ -121,48 +124,46 @@
                 >Contacto</a
               >
             </li>
-            <li>
-              <div
-                class="lang-switch"
-                role="group"
-                aria-label="Selector de idioma"
-                data-i18n-attr="aria-label:aria.langSwitch"
-              >
-                <button
-                  type="button"
-                  class="nav-link-item lang-btn hl"
-                  data-lang="es"
-                  lang="es"
-                  aria-label="Español"
-                  aria-pressed="true"
-                >
-                  ES
-                </button>
-                <span class="meta-sep" aria-hidden="true">|</span>
-                <button
-                  type="button"
-                  class="nav-link-item lang-btn"
-                  data-lang="en"
-                  lang="en"
-                  aria-label="English"
-                  aria-pressed="false"
-                >
-                  EN
-                </button>
-                <span class="meta-sep" aria-hidden="true">|</span>
-                <button
-                  type="button"
-                  class="nav-link-item lang-btn"
-                  data-lang="fr"
-                  lang="fr"
-                  aria-label="Français"
-                  aria-pressed="false"
-                >
-                  FR
-                </button>
-              </div>
-            </li>
           </ul>
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Selector de idioma"
+            data-i18n-attr="aria-label:aria.langSwitch"
+          >
+            <button
+              type="button"
+              class="nav-link-item lang-btn hl"
+              data-lang="es"
+              lang="es"
+              aria-label="Español"
+              aria-pressed="true"
+            >
+              ES
+            </button>
+            <span class="meta-sep" aria-hidden="true">|</span>
+            <button
+              type="button"
+              class="nav-link-item lang-btn"
+              data-lang="en"
+              lang="en"
+              aria-label="English"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+            <span class="meta-sep" aria-hidden="true">|</span>
+            <button
+              type="button"
+              class="nav-link-item lang-btn"
+              data-lang="fr"
+              lang="fr"
+              aria-label="Français"
+              aria-pressed="false"
+            >
+              FR
+            </button>
+          </div>
         </nav>
       </div>
     </header>
@@ -609,7 +610,7 @@
                 data-i18n-href="contact.waText"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-action btn-action-secondary"
+                class="btn-action btn-action-secondary btn-action-icon"
                 aria-label="WhatsApp (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.whatsapp"
                 title="WhatsApp"
               >
@@ -636,7 +637,7 @@
                 href="https://github.com/Camilo-Forero04"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-action btn-action-secondary"
+                class="btn-action btn-action-secondary btn-action-icon"
                 aria-label="GitHub (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.github"
                 title="GitHub"
               >
@@ -663,7 +664,7 @@
                 href="https://www.linkedin.com/in/camilo-forero-mancilla-dev/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-action btn-action-secondary"
+                class="btn-action btn-action-secondary btn-action-icon"
                 aria-label="LinkedIn (se abre en una pestaña nueva)" data-i18n-attr="aria-label:aria.linkedin"
                 title="LinkedIn"
               >
@@ -705,9 +706,9 @@
       </div>
     </footer>
 
-    <script src="./js/tipeo.js"></script>
-    <script src="./js/lluvia-matrix.js"></script>
-    <script src="./js/correo.js"></script>
-    <script src="./js/i18n.js"></script>
+    <script defer src="./js/tipeo.js"></script>
+    <script defer src="./js/lluvia-matrix.js"></script>
+    <script defer src="./js/correo.js"></script>
+    <script defer src="./js/i18n.js"></script>
   </body>
 </html>
