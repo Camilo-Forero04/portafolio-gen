@@ -8,6 +8,7 @@
   },
   "nav": {
     "skip": "Saltar al contenido",
+    "about": "Sobre mí",
     "projects": "Proyectos",
     "contact": "Contacto"
   },
@@ -17,10 +18,58 @@
     "questionSuffix": " puede hacer mi trabajo?",
     "answer": "La IA escribe código. Yo pongo el criterio.",
     "subtitle": "Decido la arquitectura, valido lo que se genera y respondo por lo que llega a producción.",
+    "role": "Desarrollador Full-Stack",
     "languages": "Inglés C1 · Francés B1 · Español Nativo",
     "ctaPrimary": "Ponme a prueba",
     "ctaSecondary": "No me creas. Compruébalo",
     "downloadCv": "Descargar CV"
+  },
+  "about": {
+    "heading": "Sobre mí",
+    "avatarAlt": "Avatar ilustrado de Camilo Forero",
+    "p1": "Desarrollador Full-Stack con foco en backend, hijo de un ingeniero de sistemas: crecí entendiendo que el software es para las personas.",
+    "p2": "Mi experiencia atendiendo incidencias B2B me enseñó a escuchar, comunicarme y construir en equipo, siempre pensando en quien usa el software.",
+    "p3": "Integro IA generativa y agéntica (Claude Code, Antigravity CLI y ChatGPT) para acelerar el desarrollo. Sé qué construir, cómo hacerlo y cómo validar el resultado: reviso y pruebo el código antes de que llegue a producción.",
+    "timelineHeading": "Trayectoria profesional",
+    "timeline": {
+      "egg": {
+        "year": "2023",
+        "role": "Programación Full Stack",
+        "detail": "Feb 2023 – Dic 2023 · Programación cooperativa y desde cero: lógica, Java, POO, MySQL, JPA, Spring Boot y React."
+      },
+      "usa": {
+        "year": "2024",
+        "role": "Bootcamp de programación",
+        "detail": "Feb 2024 – Ago 2024 · Bogotá · Talento Tech Nivel Integrador: POO avanzada, estructuras de datos, SQL e inglés técnico."
+      },
+      "intouch": {
+        "year": "2024–25",
+        "role": "Soporte técnico B2B en inglés",
+        "detail": "Jun 2024 – Sep 2025 · Bogotá · B2B Customer Service Partner Specialist: plataformas, integraciones, logs e incidentes (>80 % satisfacción)."
+      },
+      "gaceta": {
+        "year": "2025–26",
+        "role": "Desarrollador Backend",
+        "detail": "Oct 2025 – Mar 2026 · Arquitectura en producción con PostgreSQL/Supabase, webhooks de Wompi (SHA-256) y entrega automática con Resend."
+      },
+      "parche90": {
+        "year": "2026",
+        "role": "Desarrollador Frontend",
+        "detail": "Mar 2026 – Jun 2026 · Proyecto propio · Tienda en Next.js enfocada en conversión, Meta Pixel y cierre directo por WhatsApp."
+      },
+      "generation": {
+        "year": "2026",
+        "role": "Desarrollador Full Stack Java",
+        "detail": "Sep 2026 – Dic 2026 · Bogotá · E-commerce con editor interactivo, búsqueda difusa (Fuse.js), Java 21, Spring Boot y Clean Code."
+      },
+      "next": {
+        "year": "2027 →",
+        "org": "Tu equipo",
+        "role": "Trabajando contigo",
+        "desc": "El siguiente commit puede ser en tu repo.",
+        "cta": "Ponme a prueba →"
+      }
+    }
   },
   "projects": {
     "heading": "LA PRUEBA",
@@ -28,21 +77,21 @@
     "keyDecision": "Decisión clave",
     "viewCode": "Ver código",
     "viewDeploy": "Ver despliegue",
-    "viewPost": "Ver post",
+    "videoFallback": "Tu navegador no soporta la reproducción de video.",
     "gaceta": {
       "status": "En Producción",
-      "description": "Plataforma educativa y e-commerce de productos digitales. Arquitectura backend diseñada para manejar pagos y entrega automática de contenido.",
-      "decision": "Webhook de Wompi con verificación de firma, validación del monto e idempotencia; al aprobarse el pago guarda la orden, envía la confirmación con Resend y reporta la compra a Meta CAPI."
+      "description": "Plataforma educativa y tienda digital con backend de pagos y entrega automática de contenido.",
+      "decision": "Webhook de Wompi con firma SHA-256, validación de monto e idempotencia: registra la orden, entrega vía Resend y reporta la compra a Meta CAPI."
     },
     "blankSpace": {
       "status": "En desarrollo",
-      "description": "E-commerce con editor interactivo de prendas y panel administrativo. Desarrollé el motor de búsqueda del panel, con filtros combinados por nombre, talla y color.",
-      "decision": "Búsqueda difusa con Fuse.js que tolera errores de digitación e ignora tildes, con los datos cargados una vez en memoria para no consultar el DOM en cada búsqueda."
+      "description": "E-commerce con editor de prendas y panel admin; construí su buscador por nombre, talla y color.",
+      "decision": "Búsqueda difusa con Fuse.js que tolera errores de escritura y tildes, con el catálogo indexado una sola vez en memoria para evitar consultas al DOM."
     },
     "parche90": {
-      "status": "Startup",
-      "description": "Tienda online de indumentaria deportiva. Desarrollo de frontend de alto rendimiento orientado a maximizar el embudo de ventas y la analítica.",
-      "decision": "Priorizar conversión sobre convención. Evité el checkout tradicional para reducir fricción; construí un embudo rápido en Next.js, trackeado con Meta Pixel, que dirige al cliente a cerrar la compra en WhatsApp."
+      "status": "Proyecto propio",
+      "description": "Tienda online de ropa deportiva, enfocada en conversión y analítica.",
+      "decision": "Eliminé el checkout tradicional para reducir fricción: un embudo rápido en Next.js con Meta Pixel que cierra la compra directo en WhatsApp."
     }
   },
   "contact": {
@@ -63,8 +112,11 @@
     "techStack": "Tecnologías utilizadas",
     "gacetaCode": "Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)",
     "blankDeploy": "Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)",
-    "blankPost": "Ver post en LinkedIn sobre el buscador de Blank Space (se abre en una pestaña nueva)",
     "parcheDeploy": "Ver despliegue de Parche 90 (se abre en una pestaña nueva)",
+    "gacetaDemo": "Ver demo de La Gaceta del Inglés",
+    "blankDemo": "Ver demo de Blank Space E-commerce",
+    "parcheDemo": "Ver demo de Parche 90",
+    "closeModal": "Cerrar video",
     "whatsapp": "WhatsApp (se abre en una pestaña nueva)",
     "github": "GitHub (se abre en una pestaña nueva)",
     "linkedin": "LinkedIn (se abre en una pestaña nueva)"

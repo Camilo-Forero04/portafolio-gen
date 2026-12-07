@@ -120,23 +120,31 @@
           aria-label="Navegación principal"
           data-i18n-attr="aria-label:aria.navMain"
         >
-          <a href="#inicio" class="brand-mark">camilo_forero.dev</a>
+          <a href="#inicio" class="brand-mark" aria-label="Camilo Forero — Inicio">
+            <img
+              src="./assets/signature.jpg"
+              alt="Camilo Forero"
+              class="brand-signature"
+              width="720"
+              height="180"
+              decoding="async"
+            />
+          </a>
           <ul class="nav-links">
             <li>
-              <a
-                href="#proyectos"
-                class="nav-link-item"
-                data-i18n="nav.projects"
-                >Proyectos</a
-              >
+              <a href="#sobre-mi" class="nav-link-item">
+                <span class="ascii-prefix" aria-hidden="true">~/</span><span data-i18n="nav.about">Sobre mí</span>
+              </a>
             </li>
             <li>
-              <a
-                href="#contacto"
-                class="nav-link-item nav-link-cta"
-                data-i18n="nav.contact"
-                >Contacto</a
-              >
+              <a href="#proyectos" class="nav-link-item">
+                <span class="ascii-prefix" aria-hidden="true">./</span><span data-i18n="nav.projects">Proyectos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contacto" class="nav-link-item nav-link-cta">
+                <span class="ascii-prefix" aria-hidden="true">&gt;_</span><span data-i18n="nav.contact">Contacto</span>
+              </a>
             </li>
           </ul>
           <div
@@ -145,6 +153,7 @@
             aria-label="Selector de idioma"
             data-i18n-attr="aria-label:aria.langSwitch"
           >
+            <span class="ascii-bracket" aria-hidden="true">[</span>
             <button
               type="button"
               class="nav-link-item lang-btn hl"
@@ -177,6 +186,7 @@
             >
               FR
             </button>
+            <span class="ascii-bracket" aria-hidden="true">]</span>
           </div>
         </nav>
       </div>
@@ -189,92 +199,298 @@
 
         <div class="container hero-shell">
           <div class="hero-content">
-            <h1 class="hero-question type-stage" id="q">
-              <span class="type-static">
-                <span data-i18n="hero.questionPrefix">¿Para qué contratarme si la </span><span class="hl" data-i18n="hero.questionHighlight">IA</span><span data-i18n="hero.questionSuffix"> puede hacer mi trabajo?</span>
-              </span>
-              <span class="type-live" id="q-live" aria-hidden="true"></span>
-            </h1>
+            <div class="tui-bar" aria-hidden="true">
+              <span class="tui-bar-title">╔═[ tty0 :: camilo_forero.dev ]</span>
+              <span class="tui-bar-fill"></span>
+              <span class="tui-bar-status">[● ONLINE]═╗</span>
+            </div>
 
-            <p class="hero-answer type-stage" id="a">
-              <span class="type-static">
-                <span data-i18n="hero.answer"
-                  >La IA escribe código. Yo pongo el criterio.</span
-                ><span class="cursor" aria-hidden="true"></span>
-              </span>
-              <span class="type-live" id="a-live" aria-hidden="true"></span>
-            </p>
+            <div class="hero-inner">
+              <h1 class="hero-question type-stage" id="q">
+                <span class="type-static">
+                  <span data-i18n="hero.questionPrefix">¿Para qué contratarme si la </span><span class="hl" data-i18n="hero.questionHighlight">IA</span><span data-i18n="hero.questionSuffix"> puede hacer mi trabajo?</span>
+                </span>
+                <span class="type-live" id="q-live" aria-hidden="true"></span>
+              </h1>
 
-            <div class="hero-meta" id="reveal">
-              <p class="hero-sub" data-i18n="hero.subtitle">
-                Decido la arquitectura, valido lo que se genera y respondo por
-                lo que llega a producción.
+              <p class="hero-answer type-stage" id="a">
+                <span class="type-static">
+                  <span data-i18n="hero.answer"
+                    >La IA escribe código. Yo pongo el criterio.</span
+                  ><span class="cursor" aria-hidden="true"></span>
+                </span>
+                <span class="type-live" id="a-live" aria-hidden="true"></span>
               </p>
 
-              <p class="hero-identity">
-                <strong>Camilo Forero</strong>
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span class="mono-stack">Java · Spring Boot · Next.js</span>
-              </p>
+              <div class="hero-meta" id="reveal">
+                <p class="hero-sub" data-i18n="hero.subtitle">
+                  Decido la arquitectura, valido lo que se genera y respondo por
+                  lo que llega a producción.
+                </p>
 
-              <p class="hero-langs mono-stack" data-i18n="hero.languages">
-                Inglés C1 · Francés B1 · Español Nativo
-              </p>
+                <div class="ascii-spec">
+                  <p class="hero-identity">
+                    <span class="spec-key" aria-hidden="true">USER  :</span>
+                    <strong>Camilo Forero</strong>
+                    <span class="meta-sep" aria-hidden="true">//</span>
+                    <span data-i18n="hero.role">Desarrollador Full-Stack</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span class="mono-stack">Java · Spring Boot · Next.js</span>
+                  </p>
 
-              <div class="hero-actions">
-                <a
-                  href="#contacto"
-                  class="btn-action btn-action-primary"
-                  data-i18n="hero.ctaPrimary"
-                >
-                  Ponme a prueba
-                </a>
-                <a href="#proyectos" class="btn-action btn-action-secondary">
-                  <span data-i18n="hero.ctaSecondary"
-                    >No me creas. Compruébalo</span
+                  <p class="hero-langs mono-stack">
+                    <span class="spec-key" aria-hidden="true">LANGS :</span>
+                    <span data-i18n="hero.languages">Inglés C1 · Francés B1 · Español Nativo</span>
+                  </p>
+                </div>
+
+                <div class="hero-actions">
+                  <a
+                    href="#contacto"
+                    class="btn-action btn-action-primary"
+                    data-i18n="hero.ctaPrimary"
                   >
-                  <svg
-                    class="btn-icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+                    Ponme a prueba
+                  </a>
+                  <a href="#proyectos" class="btn-action btn-action-secondary">
+                    <span data-i18n="hero.ctaSecondary"
+                      >No me creas. Compruébalo</span
+                    >
+                    <svg
+                      class="btn-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" />
+                    </svg>
+                  </a>
+                  <a
+                    id="cv-download"
+                    href="./assets/cv/CV_ES.pdf"
+                    download="Camilo_Forero_CV_ES.pdf"
+                    class="btn-action btn-action-secondary"
                   >
-                    <path d="M12 5v14" />
-                    <path d="m19 12-7 7-7-7" />
-                  </svg>
-                </a>
-                <a
-                  id="cv-download"
-                  href="./assets/cv/CV_ES.pdf"
-                  download="Camilo_Forero_CV_ES.pdf"
-                  class="btn-action btn-action-secondary"
-                >
-                  <svg
-                    class="btn-icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" x2="12" y1="15" y2="3" />
-                  </svg>
-                  <span data-i18n="hero.downloadCv">Descargar CV</span>
-                </a>
+                    <svg
+                      class="btn-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" x2="12" y1="15" y2="3" />
+                    </svg>
+                    <span data-i18n="hero.downloadCv">Descargar CV</span>
+                  </a>
+                </div>
               </div>
             </div>
+
+            <div class="tui-bar tui-bar-bottom" aria-hidden="true">
+              <span class="tui-bar-title">╚═[ UTF-8 :: MATRIX-TUI ]</span>
+              <span class="tui-bar-fill"></span>
+              <span class="tui-bar-status">[Ln 1, Col 1]═╝</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre mí -->
+      <section
+        class="about-section"
+        id="sobre-mi"
+        aria-labelledby="sobre-mi-heading"
+      >
+        <div class="container">
+          <header class="section-header">
+            <div class="section-rule" aria-hidden="true">
+              <span>+---[ /home/c4mf0r/whoami ]</span><span class="section-rule-line"></span><span>---+</span>
+            </div>
+            <h2
+              class="section-title"
+              id="sobre-mi-heading"
+              data-i18n="about.heading"
+            >
+              Sobre mí
+            </h2>
+          </header>
+
+          <article class="about-card">
+            <div class="card-tui-bar" aria-hidden="true">
+              <span>┌─[ 00 :: whoami.sh ]</span>
+              <span class="tui-bar-fill"></span>
+              <span>─┐</span>
+            </div>
+
+            <div class="about-card-body">
+              <figure class="about-avatar-wrap">
+                <img
+                  src="./assets/cami-avatar.jpg"
+                  alt="Avatar ilustrado de Camilo Forero"
+                  data-i18n-attr="alt:about.avatarAlt"
+                  class="about-avatar"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="about-avatar-caption" aria-hidden="true">
+                  uid=1000(c4mf0r) · ready
+                </figcaption>
+              </figure>
+
+              <div class="about-content">
+                <pre class="ascii-banner" aria-hidden="true">
+ ██████╗ █████╗ ███╗   ███╗██╗██╗      ██████╗ 
+██╔════╝██╔══██╗████╗ ████║██║██║     ██╔═══██╗
+██║     ███████║██╔████╔██║██║██║     ██║   ██║
+██║     ██╔══██║██║╚██╔╝██║██║██║     ██║   ██║
+╚██████╗██║  ██║██║ ╚═╝ ██║██║███████╗╚██████╔╝
+ ╚═════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝╚══════╝ ╚═════╝ </pre>
+
+                <p class="about-text" data-i18n="about.p1">
+                  Desarrollador Full-Stack con foco en backend, hijo de un
+                  ingeniero de sistemas: crecí entendiendo que el software es
+                  para las personas.
+                </p>
+
+                <p class="about-text" data-i18n="about.p2">
+                  Mi experiencia atendiendo incidencias B2B me enseñó a
+                  escuchar, comunicarme y construir en equipo, siempre pensando
+                  en quien usa el software.
+                </p>
+
+                <p class="about-text" data-i18n="about.p3">
+                  Integro IA generativa y agéntica (Claude Code, Antigravity CLI
+                  y ChatGPT) para acelerar el desarrollo. Sé qué construir, cómo
+                  hacerlo y cómo validar el resultado: reviso y pruebo el código
+                  antes de que llegue a producción.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="about-timeline-wrap">
+            <h3 class="timeline-heading" data-i18n="about.timelineHeading">
+              Trayectoria profesional
+            </h3>
+            <ol class="timeline">
+              <li class="timeline-item timeline-item-early">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.egg.year">2023</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.egg.role">Programación Full Stack</span>
+                      <span class="timeline-org">Egg Cooperation</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.egg.detail">
+                    Feb 2023 – Dic 2023 · Programación cooperativa y desde cero: lógica, Java, POO, MySQL, JPA, Spring Boot y React.
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item timeline-item-early">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.usa.year">2024</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.usa.role">Bootcamp de programación</span>
+                      <span class="timeline-org">U. Sergio Arboleda · MinTIC</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.usa.detail">
+                    Feb 2024 – Ago 2024 · Bogotá · Talento Tech Nivel Integrador: POO avanzada, estructuras de datos, SQL e inglés técnico.
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item timeline-item-early">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.intouch.year">2024–25</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.intouch.role">Soporte técnico B2B en inglés</span>
+                      <span class="timeline-org">IntouchCX</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.intouch.detail">
+                    Jun 2024 – Sep 2025 · Bogotá · B2B Customer Service Partner Specialist: plataformas, integraciones, logs e incidentes (>80 % satisfacción).
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.gaceta.year">2025–26</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.gaceta.role">Desarrollador Backend</span>
+                      <span class="timeline-org">La Gaceta del Inglés</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.gaceta.detail">
+                    Oct 2025 – Mar 2026 · Arquitectura en producción con PostgreSQL/Supabase, webhooks de Wompi (SHA-256) y entrega automática con Resend.
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.parche90.year">2026</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.parche90.role">Desarrollador Frontend</span>
+                      <span class="timeline-org">Parche 90</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.parche90.detail">
+                    Mar 2026 – Jun 2026 · Proyecto propio · Tienda en Next.js enfocada en conversión, Meta Pixel y cierre directo por WhatsApp.
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item">
+                <details class="timeline-details">
+                  <summary class="timeline-row">
+                    <time class="timeline-year" data-i18n="about.timeline.generation.year">2026</time>
+                    <span class="timeline-body">
+                      <span class="timeline-role" data-i18n="about.timeline.generation.role">Desarrollador Full Stack Java</span>
+                      <span class="timeline-org">Generation Colombia</span>
+                    </span>
+                  </summary>
+                  <p class="timeline-extra" data-i18n="about.timeline.generation.detail">
+                    Sep 2026 – Dic 2026 · Bogotá · E-commerce con editor interactivo, búsqueda difusa (Fuse.js), Java 21, Spring Boot y Clean Code.
+                  </p>
+                </details>
+              </li>
+
+              <li class="timeline-item timeline-item-current timeline-item-next">
+                <div class="timeline-row">
+                  <time class="timeline-year" data-i18n="about.timeline.next.year">2027 →</time>
+                  <div class="timeline-body">
+                    <span class="timeline-role" data-i18n="about.timeline.next.role">Trabajando contigo</span>
+                    <span class="timeline-org" data-i18n="about.timeline.next.org">Tu equipo</span>
+                    <p class="timeline-desc">
+                      <span data-i18n="about.timeline.next.desc">El siguiente commit puede ser en tu repo.</span>
+                      <a href="#contacto" class="timeline-cta" data-i18n="about.timeline.next.cta">Ponme a prueba →</a>
+                    </p>
+                  </div>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -285,8 +501,12 @@
         id="proyectos"
         aria-labelledby="proyectos-heading"
       >
-        <div class="container">
+        <canvas id="ascii-bg" aria-hidden="true"></canvas>
+        <div class="container proyectos-shell">
           <header class="section-header">
+            <div class="section-rule" aria-hidden="true">
+              <span>+---[ /usr/bin/proyectos ]</span><span class="section-rule-line"></span><span>---+</span>
+            </div>
             <h2
               class="section-title"
               id="proyectos-heading"
@@ -303,83 +523,118 @@
             <!-- Proyecto destacado en producción: La Gaceta del Inglés -->
             <div class="col-12">
               <article class="project-card project-card-featured">
-                <div class="featured-grid">
-                  <div class="featured-main">
-                    <div class="project-card-header">
-                      <h3 class="project-title">La Gaceta del Inglés</h3>
-                      <span
-                        class="status-pill status-production"
-                        data-i18n="projects.gaceta.status"
-                        >En Producción</span
-                      >
-                    </div>
-
-                    <p
-                      class="project-desc"
-                      data-i18n="projects.gaceta.description"
-                    >
-                      Plataforma educativa y e-commerce de productos digitales.
-                      Arquitectura backend diseñada para manejar pagos y entrega
-                      automática de contenido.
-                    </p>
-
-                    <div class="card-footer-meta">
-                      <div
-                        class="tech-stack"
-                        aria-label="Tecnologías utilizadas"
-                        data-i18n-attr="aria-label:aria.techStack"
-                      >
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Wompi API</span>
-                        <span class="tech-tag">n8n</span>
-                      </div>
-
-                      <div class="card-actions">
-                        <a
-                          href="https://github.com/Camilo-Forero04/gaceta-ingles-web"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="btn-action btn-action-primary btn-action-sm"
-                          aria-label="Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)"
-                          data-i18n-attr="aria-label:aria.gacetaCode"
+                <div class="project-card-body">
+                  <div class="featured-grid">
+                    <div class="featured-main">
+                      <div class="project-card-header">
+                        <h3 class="project-title">La Gaceta del Inglés</h3>
+                        <span
+                          class="status-pill status-production"
+                          data-i18n="projects.gaceta.status"
+                          >En Producción</span
                         >
-                          <span data-i18n="projects.viewCode">Ver código</span>
-                          <svg
-                            class="btn-icon"
-                            width="15"
-                            height="15"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
+                      </div>
+
+                      <p
+                        class="project-desc"
+                        data-i18n="projects.gaceta.description"
+                      >
+                        Plataforma educativa y tienda digital con backend de
+                        pagos y entrega automática de contenido.
+                      </p>
+
+                      <div class="project-decision">
+                        <span
+                          class="decision-label"
+                          data-i18n="projects.keyDecision"
+                          >Decisión clave</span
+                        >
+                        <p
+                          class="decision-text"
+                          data-i18n="projects.gaceta.decision"
+                        >
+                          Webhook de Wompi con firma SHA-256, validación de
+                          monto e idempotencia: registra la orden, entrega vía
+                          Resend y reporta la compra a Meta CAPI.
+                        </p>
+                      </div>
+
+                      <div class="card-footer-meta">
+                        <div
+                          class="tech-stack"
+                          aria-label="Tecnologías utilizadas"
+                          data-i18n-attr="aria-label:aria.techStack"
+                        >
+                          <span class="tech-tag">Next.js</span>
+                          <span class="tech-tag">PostgreSQL</span>
+                          <span class="tech-tag">Wompi API</span>
+                          <span class="tech-tag">Railway</span>
+                          <span class="tech-tag">n8n</span>
+                        </div>
+
+                        <div class="card-actions">
+                          <a
+                            href="https://github.com/Camilo-Forero04/gaceta-ingles-web"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-action btn-action-primary btn-action-sm"
+                            aria-label="Ver código de La Gaceta del Inglés (se abre en una pestaña nueva)"
+                            data-i18n-attr="aria-label:aria.gacetaCode"
                           >
-                            <path d="M7 7h10v10" />
-                            <path d="M7 17 17 7" />
-                          </svg>
-                        </a>
+                            <span data-i18n="projects.viewCode">Ver código</span>
+                            <svg
+                              class="btn-icon"
+                              width="15"
+                              height="15"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </a>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="project-decision">
-                    <span
-                      class="decision-label"
-                      data-i18n="projects.keyDecision"
-                      >Decisión clave</span
-                    >
-                    <p
-                      class="decision-text"
-                      data-i18n="projects.gaceta.decision"
-                    >
-                      Webhook de Wompi con verificación de firma, validación del
-                      monto e idempotencia; al aprobarse el pago guarda la
-                      orden, envía la confirmación con Resend y reporta la
-                      compra a Meta CAPI.
-                    </p>
+                    <div class="featured-media">
+                      <button
+                        type="button"
+                        class="demo-trigger"
+                        data-demo-webm="./assets/videos/gaceta.webm"
+                        data-demo-mp4="./assets/videos/gaceta.mp4"
+                        data-demo-poster="./assets/videos/gaceta.webp"
+                        aria-label="Ver demo de La Gaceta del Inglés"
+                        data-i18n-attr="aria-label:aria.gacetaDemo"
+                      >
+                        <span class="demo-thumb-frame">
+                          <img
+                            src="./assets/videos/gaceta.webp"
+                            alt=""
+                            class="demo-thumb-img"
+                            width="1280"
+                            height="720"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span class="demo-play-badge" aria-hidden="true">
+                            <svg
+                              width="22"
+                              height="22"
+                              viewBox="0 0 24 24"
+                              fill="currentColor"
+                            >
+                              <polygon points="7 4 20 12 7 20 7 4" />
+                            </svg>
+                          </span>
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -388,103 +643,111 @@
             <!-- Blank Space E-commerce -->
             <div class="col-12 col-md-6">
               <article class="project-card">
-                <div class="project-card-header">
-                  <h3 class="project-title">Blank Space E-commerce</h3>
-                  <span
-                    class="status-pill status-dev"
-                    data-i18n="projects.blankSpace.status"
-                    >En desarrollo</span
-                  >
-                </div>
-
-                <p
-                  class="project-desc"
-                  data-i18n="projects.blankSpace.description"
-                >
-                  E-commerce con editor interactivo de prendas y panel
-                  administrativo. Desarrollé el motor de búsqueda del panel, con
-                  filtros combinados por nombre, talla y color.
-                </p>
-
-                <div class="project-decision">
-                  <span class="decision-label" data-i18n="projects.keyDecision"
-                    >Decisión clave</span
-                  >
-                  <p
-                    class="decision-text"
-                    data-i18n="projects.blankSpace.decision"
-                  >
-                    Búsqueda difusa con Fuse.js que tolera errores de digitación
-                    e ignora tildes, con los datos cargados una vez en memoria
-                    para no consultar el DOM en cada búsqueda.
-                  </p>
-                </div>
-
-                <div class="card-footer-meta">
-                  <div
-                    class="tech-stack"
-                    aria-label="Tecnologías utilizadas"
-                    data-i18n-attr="aria-label:aria.techStack"
-                  >
-                    <span class="tech-tag">JavaScript ES6+</span>
-                    <span class="tech-tag">Fuse.js</span>
-                    <span class="tech-tag">Java 21</span>
-                    <span class="tech-tag">Spring Boot</span>
+                <div class="project-card-body">
+                  <div class="project-card-header">
+                    <h3 class="project-title">Blank Space E-commerce</h3>
+                    <span
+                      class="status-pill status-dev"
+                      data-i18n="projects.blankSpace.status"
+                      >En desarrollo</span
+                    >
                   </div>
 
-                  <div class="card-actions">
-                    <a
-                      href="https://jhonatanreyes276.github.io/ProyectoFinal-Frontend/index.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)"
-                      data-i18n-attr="aria-label:aria.blankDeploy"
+                  <p
+                    class="project-desc"
+                    data-i18n="projects.blankSpace.description"
+                  >
+                    E-commerce con editor de prendas y panel admin; construí su
+                    buscador por nombre, talla y color.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="demo-trigger"
+                    data-demo-webm="./assets/videos/blank-space.webm"
+                    data-demo-mp4="./assets/videos/blank-space.mp4"
+                    data-demo-poster="./assets/videos/blank-space.webp"
+                    aria-label="Ver demo de Blank Space E-commerce"
+                    data-i18n-attr="aria-label:aria.blankDemo"
+                  >
+                    <span class="demo-thumb-frame">
+                      <img
+                        src="./assets/videos/blank-space.webp"
+                        alt=""
+                        class="demo-thumb-img"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="demo-play-badge" aria-hidden="true">
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <polygon points="7 4 20 12 7 20 7 4" />
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+
+                  <div class="project-decision">
+                    <span class="decision-label" data-i18n="projects.keyDecision"
+                      >Decisión clave</span
                     >
-                      <span data-i18n="projects.viewDeploy"
-                        >Ver despliegue</span
-                      >
-                      <svg
-                        class="btn-icon"
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 7h10v10" />
-                        <path d="M7 17 17 7" />
-                      </svg>
-                    </a>
-                    <a
-                      href="https://lnkd.in/p/e2hJPKQR"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver post en LinkedIn sobre el buscador de Blank Space (se abre en una pestaña nueva)"
-                      data-i18n-attr="aria-label:aria.blankPost"
+                    <p
+                      class="decision-text"
+                      data-i18n="projects.blankSpace.decision"
                     >
-                      <span data-i18n="projects.viewPost">Ver post</span>
-                      <svg
-                        class="btn-icon"
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
+                      Búsqueda difusa con Fuse.js que tolera errores de escritura
+                      y tildes, con el catálogo indexado una sola vez en memoria
+                      para evitar consultas al DOM.
+                    </p>
+                  </div>
+
+                  <div class="card-footer-meta">
+                    <div
+                      class="tech-stack"
+                      aria-label="Tecnologías utilizadas"
+                      data-i18n-attr="aria-label:aria.techStack"
+                    >
+                      <span class="tech-tag">JavaScript ES6+</span>
+                      <span class="tech-tag">Fuse.js</span>
+                      <span class="tech-tag">Java 21</span>
+                      <span class="tech-tag">Spring Boot</span>
+                    </div>
+
+                    <div class="card-actions">
+                      <a
+                        href="https://jhonatanreyes276.github.io/ProyectoFinal-Frontend/index.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-action btn-action-primary btn-action-sm"
+                        aria-label="Ver despliegue de Blank Space E-commerce (se abre en una pestaña nueva)"
+                        data-i18n-attr="aria-label:aria.blankDeploy"
                       >
-                        <path d="M7 7h10v10" />
-                        <path d="M7 17 17 7" />
-                      </svg>
-                    </a>
+                        <span data-i18n="projects.viewDeploy"
+                          >Ver despliegue</span
+                        >
+                        <svg
+                          class="btn-icon"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10" />
+                          <path d="M7 17 17 7" />
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -493,78 +756,111 @@
             <!-- Parche 90 -->
             <div class="col-12 col-md-6">
               <article class="project-card">
-                <div class="project-card-header">
-                  <h3 class="project-title">Parche 90</h3>
-                  <span
-                    class="status-pill status-startup"
-                    data-i18n="projects.parche90.status"
-                    >Startup</span
-                  >
-                </div>
-
-                <p
-                  class="project-desc"
-                  data-i18n="projects.parche90.description"
-                >
-                  Tienda online de indumentaria deportiva. Desarrollo de
-                  frontend de alto rendimiento orientado a maximizar el embudo
-                  de ventas y la analítica.
-                </p>
-
-                <div class="project-decision">
-                  <span class="decision-label" data-i18n="projects.keyDecision"
-                    >Decisión clave</span
-                  >
-                  <p
-                    class="decision-text"
-                    data-i18n="projects.parche90.decision"
-                  >
-                    Priorizar conversión sobre convención. Evité el checkout
-                    tradicional para reducir fricción; construí un embudo rápido
-                    en Next.js, trackeado con Meta Pixel, que dirige al cliente
-                    a cerrar la compra en WhatsApp.
-                  </p>
-                </div>
-
-                <div class="card-footer-meta">
-                  <div
-                    class="tech-stack"
-                    aria-label="Tecnologías utilizadas"
-                    data-i18n-attr="aria-label:aria.techStack"
-                  >
-                    <span class="tech-tag">Next.js</span>
-                    <span class="tech-tag">Meta Pixel</span>
-                    <span class="tech-tag">Frontend</span>
+                <div class="project-card-body">
+                  <div class="project-card-header">
+                    <h3 class="project-title">Parche 90</h3>
+                    <span
+                      class="status-pill status-startup"
+                      data-i18n="projects.parche90.status"
+                      >Proyecto propio</span
+                    >
                   </div>
 
-                  <div class="card-actions">
-                    <a
-                      href="https://www.parche90.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-action btn-action-secondary btn-action-sm"
-                      aria-label="Ver despliegue de Parche 90 (se abre en una pestaña nueva)"
-                      data-i18n-attr="aria-label:aria.parcheDeploy"
+                  <p
+                    class="project-desc"
+                    data-i18n="projects.parche90.description"
+                  >
+                    Tienda online de ropa deportiva, enfocada en conversión y
+                    analítica.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="demo-trigger"
+                    data-demo-webm="./assets/videos/parche-90.webm"
+                    data-demo-mp4="./assets/videos/parche-90.mp4"
+                    data-demo-poster="./assets/videos/parche-90.webp"
+                    aria-label="Ver demo de Parche 90"
+                    data-i18n-attr="aria-label:aria.parcheDemo"
+                  >
+                    <span class="demo-thumb-frame">
+                      <img
+                        src="./assets/videos/parche-90.webp"
+                        alt=""
+                        class="demo-thumb-img"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="demo-play-badge" aria-hidden="true">
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <polygon points="7 4 20 12 7 20 7 4" />
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+
+                  <div class="project-decision">
+                    <span class="decision-label" data-i18n="projects.keyDecision"
+                      >Decisión clave</span
                     >
-                      <span data-i18n="projects.viewDeploy"
-                        >Ver despliegue</span
+                    <p
+                      class="decision-text"
+                      data-i18n="projects.parche90.decision"
+                    >
+                      Eliminé el checkout tradicional para reducir fricción: un
+                      embudo rápido en Next.js con Meta Pixel que cierra la
+                      compra directo en WhatsApp.
+                    </p>
+                  </div>
+
+                  <div class="card-footer-meta">
+                    <div
+                      class="tech-stack"
+                      aria-label="Tecnologías utilizadas"
+                      data-i18n-attr="aria-label:aria.techStack"
+                    >
+                      <span class="tech-tag">Next.js</span>
+                      <span class="tech-tag">Meta Pixel</span>
+                      <span class="tech-tag">Vercel</span>
+                      <span class="tech-tag">Frontend</span>
+                    </div>
+
+                    <div class="card-actions">
+                      <a
+                        href="https://www.parche90.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-action btn-action-primary btn-action-sm"
+                        aria-label="Ver despliegue de Parche 90 (se abre en una pestaña nueva)"
+                        data-i18n-attr="aria-label:aria.parcheDeploy"
                       >
-                      <svg
-                        class="btn-icon"
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 7h10v10" />
-                        <path d="M7 17 17 7" />
-                      </svg>
-                    </a>
+                        <span data-i18n="projects.viewDeploy"
+                          >Ver despliegue</span
+                        >
+                        <svg
+                          class="btn-icon"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7h10v10" />
+                          <path d="M7 17 17 7" />
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -581,141 +877,149 @@
       >
         <div class="container">
           <div class="contact-panel">
-            <div class="contact-copy">
-              <h2
-                class="section-title"
-                id="contacto-heading"
-                data-i18n="contact.heading"
-              >
-                Ponme a prueba
-              </h2>
-              <p class="contact-desc" data-i18n="contact.description">
-                Si necesitas criterio técnico en backend, arquitectura o un
-                producto que llegue limpio a producción, escríbeme directo con
-                el contexto o el reto.
-              </p>
+            <div class="tui-bar" aria-hidden="true">
+              <span class="tui-bar-title">╔═[ COMMS :: DIRECT LINK ]</span>
+              <span class="tui-bar-fill"></span>
+              <span class="tui-bar-status">[READY]═╗</span>
             </div>
 
-            <div class="contact-actions">
-              <a
-                id="btn-email"
-                href="mailto:camiloforero401@gmail.com?subject=Reto%20t%C3%A9cnico%20%E2%80%94%20Camilo%20Forero"
-                data-href-base="mailto:camiloforero401@gmail.com?subject="
-                data-i18n-href="contact.mailSubject"
-                data-email="camiloforero401@gmail.com"
-                class="btn-action btn-action-primary"
-              >
-                <svg
-                  class="btn-icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+            <div class="contact-panel-inner">
+              <div class="contact-copy">
+                <h2
+                  class="section-title"
+                  id="contacto-heading"
+                  data-i18n="contact.heading"
                 >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span class="btn-label" data-i18n="contact.sendEmail"
-                  >Enviar correo</span
-                >
-              </a>
-              <span
-                id="email-status"
-                class="visually-hidden"
-                aria-live="polite"
-              ></span>
+                  Ponme a prueba
+                </h2>
+                <p class="contact-desc" data-i18n="contact.description">
+                  Si necesitas criterio técnico en backend, arquitectura o un
+                  producto que llegue limpio a producción, escríbeme directo con
+                  el contexto o el reto.
+                </p>
+              </div>
 
-              <a
-                href="https://wa.me/573202687904?text=Hola%20Camilo%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20contigo."
-                data-href-base="https://wa.me/573202687904?text="
-                data-i18n-href="contact.waText"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="WhatsApp (se abre en una pestaña nueva)"
-                data-i18n-attr="aria-label:aria.whatsapp"
-                title="WhatsApp"
-              >
-                <svg
-                  class="btn-icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+              <div class="contact-actions">
+                <a
+                  id="btn-email"
+                  href="mailto:camiloforero401@gmail.com?subject=Reto%20t%C3%A9cnico%20%E2%80%94%20Camilo%20Forero"
+                  data-href-base="mailto:camiloforero401@gmail.com?subject="
+                  data-i18n-href="contact.mailSubject"
+                  data-email="camiloforero401@gmail.com"
+                  class="btn-action btn-action-primary"
                 >
-                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                  <path
-                    d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5m0 0h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1Z"
-                  />
-                </svg>
-              </a>
+                  <svg
+                    class="btn-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span class="btn-label" data-i18n="contact.sendEmail"
+                    >Enviar correo</span
+                  >
+                </a>
+                <span
+                  id="email-status"
+                  class="visually-hidden"
+                  aria-live="polite"
+                ></span>
 
-              <a
-                href="https://github.com/Camilo-Forero04"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="GitHub (se abre en una pestaña nueva)"
-                data-i18n-attr="aria-label:aria.github"
-                title="GitHub"
-              >
-                <svg
-                  class="btn-icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+                <a
+                  href="https://wa.me/573202687904?text=Hola%20Camilo%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20contigo."
+                  data-href-base="https://wa.me/573202687904?text="
+                  data-i18n-href="contact.waText"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-action-secondary btn-action-icon"
+                  aria-label="WhatsApp (se abre en una pestaña nueva)"
+                  data-i18n-attr="aria-label:aria.whatsapp"
+                  title="WhatsApp"
                 >
-                  <path
-                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                  />
-                  <path d="M9 18c-4.51 2-5-2-7-2" />
-                </svg>
-              </a>
+                  <svg
+                    class="btn-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                    <path
+                      d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5m0 0h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1Z"
+                    />
+                  </svg>
+                </a>
 
-              <a
-                href="https://www.linkedin.com/in/camilo-forero-mancilla-dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-action btn-action-secondary btn-action-icon"
-                aria-label="LinkedIn (se abre en una pestaña nueva)"
-                data-i18n-attr="aria-label:aria.linkedin"
-                title="LinkedIn"
-              >
-                <svg
-                  class="btn-icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+                <a
+                  href="https://github.com/Camilo-Forero04"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-action-secondary btn-action-icon"
+                  aria-label="GitHub (se abre en una pestaña nueva)"
+                  data-i18n-attr="aria-label:aria.github"
+                  title="GitHub"
                 >
-                  <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                  />
-                  <rect width="4" height="12" x="2" y="9" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
+                  <svg
+                    class="btn-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                    />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/camilo-forero-mancilla-dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-action btn-action-secondary btn-action-icon"
+                  aria-label="LinkedIn (se abre en una pestaña nueva)"
+                  data-i18n-attr="aria-label:aria.linkedin"
+                  title="LinkedIn"
+                >
+                  <svg
+                    class="btn-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -725,19 +1029,55 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p class="footer-meta">
+          <span class="ascii-eof" aria-hidden="true">EOF //</span>
           <strong>Camilo Forero</strong>
           <span class="meta-sep" aria-hidden="true">·</span>
           <span class="mono-stack">Java · Spring Boot · Next.js</span>
         </p>
-        <a href="#inicio" class="footer-top" data-i18n="footer.backToTop"
-          >Volver arriba</a
-        >
+        <a href="#inicio" class="footer-top">
+          <span aria-hidden="true">[ ^ </span><span data-i18n="footer.backToTop">Volver arriba</span><span aria-hidden="true"> ]</span>
+        </a>
       </div>
     </footer>
 
+    <dialog id="demo-modal" class="demo-modal" aria-label="Demo">
+      <div class="demo-modal-shell">
+        <button
+          type="button"
+          class="demo-modal-close"
+          id="demo-modal-close"
+          aria-label="Cerrar video"
+          data-i18n-attr="aria-label:aria.closeModal"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="demo-modal-stage">
+          <video
+            id="demo-modal-video"
+            class="demo-modal-video"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+          >
+            <source id="demo-modal-src-webm" type="video/webm" />
+            <source id="demo-modal-src-mp4" type="video/mp4" />
+            <p data-i18n="projects.videoFallback">
+              Tu navegador no soporta la reproducción de video.
+            </p>
+          </video>
+        </div>
+      </div>
+    </dialog>
+
     <script defer src="./js/tipeo.js"></script>
     <script defer src="./js/lluvia-matrix.js"></script>
+    <script defer src="./js/fondo-ascii.js"></script>
     <script defer src="./js/correo.js"></script>
+    <script defer src="./js/demo-modal.js"></script>
     <script defer src="./js/i18n.js"></script>
   </body>
 </html>

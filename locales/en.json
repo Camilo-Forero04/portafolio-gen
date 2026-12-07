@@ -8,6 +8,7 @@
   },
   "nav": {
     "skip": "Skip to content",
+    "about": "About",
     "projects": "Projects",
     "contact": "Contact"
   },
@@ -17,10 +18,58 @@
     "questionSuffix": " can do my job?",
     "answer": "AI writes code. I bring the judgment.",
     "subtitle": "I own the architecture, validate what gets generated, and stand behind what ships to production.",
+    "role": "Full-Stack Developer",
     "languages": "English C1 · French B1 · Native Spanish",
     "ctaPrimary": "Put me to the test",
     "ctaSecondary": "Don't believe me. Verify it",
     "downloadCv": "Download CV"
+  },
+  "about": {
+    "heading": "About me",
+    "avatarAlt": "Illustrated avatar of Camilo Forero",
+    "p1": "Full-Stack developer with a backend focus, son of a systems engineer: I grew up understanding that software is built for people.",
+    "p2": "My experience handling B2B incidents taught me to listen, communicate, and build as a team—always keeping the end user in mind.",
+    "p3": "I integrate generative and agentic AI (Claude Code, Antigravity CLI, and ChatGPT) to accelerate development. I know what to build, how to build it, and how to validate the result—reviewing and testing code before it reaches production.",
+    "timelineHeading": "Career timeline",
+    "timeline": {
+      "egg": {
+        "year": "2023",
+        "role": "Full Stack Programming",
+        "detail": "Feb 2023 – Dec 2023 · Peer-based cooperative learning from scratch: logic, Java, OOP, MySQL, JPA, Spring Boot, and React."
+      },
+      "usa": {
+        "year": "2024",
+        "role": "Programming Bootcamp",
+        "detail": "Feb 2024 – Aug 2024 · Bogotá · MinTIC Talento Tech Integrative Level: advanced OOP, data structures, SQL, and technical English."
+      },
+      "intouch": {
+        "year": "2024–25",
+        "role": "B2B Tech Support in English",
+        "detail": "Jun 2024 – Sep 2025 · Bogotá · B2B Customer Service Partner Specialist: platforms, integrations, logs, and incidents (>80% satisfaction)."
+      },
+      "gaceta": {
+        "year": "2025–26",
+        "role": "Backend Developer",
+        "detail": "Oct 2025 – Mar 2026 · Production architecture with PostgreSQL/Supabase, SHA-256-verified Wompi webhooks, and automated delivery via Resend."
+      },
+      "parche90": {
+        "year": "2026",
+        "role": "Frontend Developer",
+        "detail": "Mar 2026 – Jun 2026 · Personal project · Conversion-focused Next.js storefront with Meta Pixel tracking and WhatsApp order flow."
+      },
+      "generation": {
+        "year": "2026",
+        "role": "Full Stack Java Developer",
+        "detail": "Sep 2026 – Dec 2026 · Bogotá · E-commerce with interactive editor, Fuse.js fuzzy search, Java 21, Spring Boot, and Clean Code."
+      },
+      "next": {
+        "year": "2027 →",
+        "org": "Your team",
+        "role": "Working with you",
+        "desc": "The next commit could be in your repo.",
+        "cta": "Put me to the test →"
+      }
+    }
   },
   "projects": {
     "heading": "THE PROOF",
@@ -28,21 +77,21 @@
     "keyDecision": "Key decision",
     "viewCode": "View code",
     "viewDeploy": "Live demo",
-    "viewPost": "View post",
+    "videoFallback": "Your browser does not support video playback.",
     "gaceta": {
       "status": "In Production",
-      "description": "Educational platform and e-commerce store for digital products. Backend architecture designed to handle payments and automated content delivery.",
-      "decision": "Wompi webhook with signature verification, amount validation, and idempotency; once payment is approved, it saves the order, sends confirmation via Resend, and reports the purchase to Meta CAPI."
+      "description": "Educational platform and digital store with a backend for payments and automated delivery.",
+      "decision": "Wompi webhook with SHA-256 signature, amount validation, and idempotency: persists the order, delivers via Resend, and reports to Meta CAPI."
     },
     "blankSpace": {
       "status": "In development",
-      "description": "E-commerce with an interactive garment editor and admin dashboard. I built the dashboard search engine with combined filters by name, size, and color.",
-      "decision": "Fuzzy search with Fuse.js that tolerates typos and ignores accents, loading data into memory once to avoid querying the DOM on every search."
+      "description": "E-commerce with a garment editor and admin panel; built its search by name, size, and color.",
+      "decision": "Fuzzy search with Fuse.js tolerating typos and accents, indexing the catalog once in memory to avoid per-keystroke DOM queries."
     },
     "parche90": {
-      "status": "Startup",
-      "description": "Online sportswear store. High-performance frontend development focused on maximizing the sales funnel and analytics.",
-      "decision": "Prioritize conversion over convention. I skipped the traditional checkout to reduce friction, building a fast Next.js funnel tracked with Meta Pixel that directs customers to complete their purchase on WhatsApp."
+      "status": "Personal project",
+      "description": "Online sportswear store, focused on conversion and analytics.",
+      "decision": "Eliminated traditional checkout to cut friction: a fast Next.js funnel tracked with Meta Pixel that closes orders directly on WhatsApp."
     }
   },
   "contact": {
@@ -63,8 +112,11 @@
     "techStack": "Technologies used",
     "gacetaCode": "View code for La Gaceta del Inglés (opens in a new tab)",
     "blankDeploy": "Live demo of Blank Space E-commerce (opens in a new tab)",
-    "blankPost": "View LinkedIn post about the Blank Space search (opens in a new tab)",
     "parcheDeploy": "Live demo of Parche 90 (opens in a new tab)",
+    "gacetaDemo": "Watch demo of La Gaceta del Inglés",
+    "blankDemo": "Watch demo of Blank Space E-commerce",
+    "parcheDemo": "Watch demo of Parche 90",
+    "closeModal": "Close video",
     "whatsapp": "WhatsApp (opens in a new tab)",
     "github": "GitHub (opens in a new tab)",
     "linkedin": "LinkedIn (opens in a new tab)"
