@@ -27,37 +27,58 @@
     drops,
     rafId = null,
     lastFrame = 0,
-    remaining = [...KEYWORDS],
+    frames = 0,
+    minFrames = 40,
     pinned = [],
-    usedCols = new Set(),
-    validCols = new Set(),
     lastW = 0,
     resizeTimer = null,
     finished = false;
 
-  function pickKeyword(col) {
-    if (remaining.length === 0 || !validCols.has(col) || usedCols.has(col)) {
-      return null;
+  // Distribuye keywords de forma uniforme y determinista en los márgenes laterales
+  function buildKeywordMap(totalCols) {
+    const leftCols = [];
+    const rightCols = [];
+    for (let col = 1; col < totalCols - 1; col++) {
+      const x = col * SIZE;
+      if (x < w * 0.2) leftCols.push(col);
+      else if (x > w * 0.8) rightCols.push(col);
     }
-    usedCols.add(col);
-    const idx = (Math.random() * remaining.length) | 0;
-    return remaining.splice(idx, 1)[0];
-  }
 
-  function makeDrop(col, randomY = false) {
-    const word = Math.random() < 0.25 ? pickKeyword(col) : null;
-    const maxStart = word
-      ? Math.max(2, Math.floor(h / SIZE) - word.length - 2)
-      : 0;
-    const drop = {
-      col,
-      y: randomY ? Math.floor(Math.random() * -40) : 0,
-      word,
-      startY: word ? 2 + Math.floor(Math.random() * (maxStart - 1)) : 0,
-      idx: 0,
-    };
-    if (word) pinned.push(drop);
-    return drop;
+    const leftWords = [];
+    const rightWords = [];
+    KEYWORDS.forEach((word, i) => {
+      if (i % 2 === 0) leftWords.push(word);
+      else rightWords.push(word);
+    });
+
+    const assignments = new Map();
+    const bands = [0.08, 0.55, 0.28, 0.72, 0.18, 0.62];
+
+    function assignSide(sideCols, sideWords, offset) {
+      if (sideCols.length === 0 || sideWords.length === 0) return;
+      const count = Math.min(sideWords.length, sideCols.length);
+      const used = new Set();
+
+      for (let i = 0; i < count; i++) {
+        let idx = Math.floor(((i + 0.5) * sideCols.length) / count);
+        while (used.has(idx) && idx < sideCols.length - 1) idx++;
+        if (used.has(idx)) continue;
+        used.add(idx);
+
+        const col = sideCols[idx];
+        const word = sideWords[i];
+        const maxStart = Math.max(2, Math.floor(h / SIZE) - word.length - 2);
+        const band = bands[(i + offset) % bands.length];
+        const startY = Math.max(2, Math.min(maxStart, 2 + Math.round((maxStart - 2) * band)));
+        const delay = -((i % 4) * 5 + offset * 2);
+
+        assignments.set(col, { word, startY, delay });
+      }
+    }
+
+    assignSide(leftCols, leftWords, 0);
+    assignSide(rightCols, rightWords, 2);
+    return assignments;
   }
 
   function setupCanvas() {
@@ -71,29 +92,98 @@
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    remaining = [...KEYWORDS];
+    frames = 0;
+    minFrames = Math.ceil(h / SIZE) + 12;
     pinned = [];
-    usedCols.clear();
-    validCols.clear();
-
     const totalCols = Math.floor(w / SIZE);
-    for (let col = 1; col < totalCols - 1; col++) {
-      const x = col * SIZE;
-      if (x < w * 0.20 || x > w * 0.80) validCols.add(col);
-    }
+    const keywordMap = buildKeywordMap(totalCols);
 
-    drops = Array.from({ length: totalCols }, (_, col) => makeDrop(col, true));
+    drops = Array.from({ length: totalCols }, (_, col) => {
+      const assigned = keywordMap.get(col);
+      if (assigned) {
+        const drop = {
+          col,
+          y: assigned.delay,
+          word: assigned.word,
+          startY: assigned.startY,
+          idx: 0,
+        };
+        pinned.push(drop);
+        return drop;
+      }
+      return {
+        col,
+        y: -((col * 7) % 34),
+        word: null,
+        startY: 0,
+        idx: 0,
+      };
+    });
 
     ctx.globalAlpha = 1;
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
   }
 
+  // Rellena sutilmente cualquier hueco oscuro al finalizar para que el fondo quede parejo
+  function sealBackdrop() {
+    const totalCols = Math.ceil(w / SIZE);
+    const totalRows = Math.ceil(h / SIZE);
+    const keywordCells = new Set();
+    pinned.forEach((p) => {
+      for (let k = 0; k < p.word.length; k++) {
+        keywordCells.add(`${p.col},${p.startY + k}`);
+      }
+    });
+
+    ctx.font = `${SIZE}px monospace`;
+    ctx.fillStyle = ACCENT;
+    for (let col = 0; col < totalCols; col++) {
+      const xRatio = (col * SIZE) / Math.max(1, w);
+      // Atenúa suavemente la zona central detrás de la tarjeta para darle protagonismo al titular
+      const zoneFactor = xRatio > 0.22 && xRatio < 0.78 ? 0.52 : 1;
+      for (let row = 1; row <= totalRows; row++) {
+        if (keywordCells.has(`${col},${row}`)) continue;
+        const wave = Math.sin(col * 0.45 + row * 0.35);
+        ctx.globalAlpha = (0.08 + (wave + 1) * 0.045) * zoneFactor;
+        const ch = CHARS[(Math.random() * CHARS.length) | 0];
+        ctx.fillText(ch, col * SIZE, row * SIZE);
+      }
+    }
+
+    ctx.font = `bold ${SIZE}px monospace`;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = ACCENT;
+    pinned.forEach((p) => {
+      for (let k = 0; k < p.idx; k++) {
+        ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // Avanza instantáneamente el resto de la animación para dejar el fondo lleno y fijo
+  function skipToEnd() {
+    if (finished) return;
+    stop();
+    let guard = 0;
+    while (!finished && guard < 180) {
+      draw();
+      guard++;
+    }
+    if (!finished) {
+      finished = true;
+      sealBackdrop();
+      lock();
+    }
+  }
+
   function resize() {
+    const wasFinished = finished;
+    finished = false;
     setupCanvas();
-    if (finished) {
-      finished = false;
-      finishNow();
+    if (wasFinished) {
+      skipToEnd();
     }
   }
 
@@ -104,25 +194,27 @@
   }
 
   function draw() {
-    ctx.globalAlpha = 0.08;
+    // Velo muy sutil para que los trazos permanezcan visibles y no se desvanezca el fondo
+    ctx.globalAlpha = 0.04;
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, w, h);
 
-    const noMoreSlots =
-      remaining.length === 0 || usedCols.size >= validCols.size;
-    const allDone = noMoreSlots && pinned.every((p) => p.idx >= p.word.length);
+    frames += 1;
+    const keywordsDone =
+      pinned.length === 0 || pinned.every((p) => p.idx >= p.word.length);
+    const allDone = keywordsDone && frames >= minFrames;
 
-    if (!allDone) {
-      drops.forEach((d, i) => {
-        const isKeyword = d.word && d.y >= d.startY && d.idx < d.word.length;
-        const ch = isKeyword
-          ? d.word[d.idx++]
-          : CHARS[(Math.random() * CHARS.length) | 0];
+    drops.forEach((d, i) => {
+      const isKeyword = d.word && d.y >= d.startY && d.idx < d.word.length;
+      const ch = isKeyword
+        ? d.word[d.idx++]
+        : CHARS[(Math.random() * CHARS.length) | 0];
 
+      if (d.y >= 0) {
         if (isKeyword) {
           ctx.font = `bold ${SIZE}px monospace`;
           ctx.fillStyle = ACCENT;
-          ctx.globalAlpha = 0.38;
+          ctx.globalAlpha = 0.42;
           ctx.fillText(ch, i * SIZE - 1, d.y * SIZE);
           ctx.fillText(ch, i * SIZE + 1, d.y * SIZE);
           ctx.globalAlpha = 1;
@@ -130,21 +222,21 @@
           ctx.fillText(ch, i * SIZE, d.y * SIZE);
         } else {
           ctx.font = `${SIZE}px monospace`;
-          ctx.globalAlpha = 0.35;
+          ctx.globalAlpha = 0.26;
           ctx.fillStyle = ACCENT;
           ctx.fillText(ch, i * SIZE, d.y * SIZE);
         }
+      }
 
-        if (d.y * SIZE > h && Math.random() > 0.975) {
-          drops[i] = makeDrop(i, false);
-        } else {
-          d.y += 1;
-        }
-      });
-    }
+      if (d.y * SIZE > h) {
+        d.y = 0;
+      } else {
+        d.y += 1;
+      }
+    });
 
     ctx.font = `bold ${SIZE}px monospace`;
-    ctx.globalAlpha = 0.65;
+    ctx.globalAlpha = 1;
     ctx.fillStyle = ACCENT;
     pinned.forEach((p) => {
       for (let k = 0; k < p.idx; k++) {
@@ -157,40 +249,9 @@
     if (allDone) {
       finished = true;
       stop();
+      sealBackdrop();
       lock();
     }
-  }
-
-  function finishNow() {
-    if (finished) return;
-    finished = true;
-    stop();
-
-    const freeCols = [...validCols].filter((c) => !usedCols.has(c));
-    while (remaining.length > 0 && freeCols.length > 0) {
-      const col = freeCols.splice((Math.random() * freeCols.length) | 0, 1)[0];
-      const word = pickKeyword(col);
-      const maxStart = Math.max(2, Math.floor(h / SIZE) - word.length - 2);
-      pinned.push({
-        col,
-        word,
-        startY: 2 + Math.floor(Math.random() * (maxStart - 1)),
-        idx: word.length,
-      });
-    }
-
-    ctx.font = `bold ${SIZE}px monospace`;
-    ctx.globalAlpha = 0.65;
-    ctx.fillStyle = ACCENT;
-
-    pinned.forEach((p) => {
-      p.idx = p.word.length;
-      for (let k = 0; k < p.word.length; k++) {
-        ctx.fillText(p.word[k], p.col * SIZE, (p.startY + k) * SIZE);
-      }
-    });
-    ctx.globalAlpha = 1;
-    lock();
   }
 
   function loop(now) {
@@ -234,7 +295,10 @@
       if (nextW !== lastW) resize();
     }, 200);
   });
-  window.addEventListener("click", finishNow, { once: true });
+
+  window.addEventListener("click", skipToEnd, { once: true });
+  window.addEventListener("hero:skip", skipToEnd, { once: true });
+
   document.addEventListener("visibilitychange", () =>
     document.hidden ? stop() : start(),
   );
