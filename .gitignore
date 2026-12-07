@@ -1,7 +1,8 @@
 
 .playwright-mcp/
-
-
 .impeccable/
-
+node_modules/
+scripts/
 Thumbs.db
+package-lock.json
+package.json
